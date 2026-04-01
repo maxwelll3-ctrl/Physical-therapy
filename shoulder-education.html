@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Shoulder Education">
+<meta name="theme-color" content="#0f1b2d">
+<title>Understanding Your Shoulder — Education Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #0f1b2d;
+  --surface: #162236;
+  --surface2: #1d2e45;
+  --border: #2a3f5a;
+  --ink: #e8eef5;
+  --muted: #7a92aa;
+  --accent: #4db8ff;
+  --accent2: #7ee8a2;
+  --accent3: #ffb347;
+  --accent4: #ff7eb3;
+  --accent5: #c4a8ff;
+  --red: #ff6b6b;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 32px;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(77,184,255,0.06) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 80%, rgba(126,232,162,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-label {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-family: 'Lora', serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 540px;
+  margin-bottom: 48px;
+  line-height: 1.7;
+}
+
+.hero-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chapter-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+
+.chapter-link:last-child { border-bottom: none; }
+.chapter-link:hover { color: var(--accent); }
+
+.ch-num {
+  font-family: 'Lora', serif;
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 28px;
+}
+
+.ch-title { font-size: 15px; font-weight: 500; flex: 1; }
+
+.ch-arrow { color: var(--muted); font-size: 14px; transition: transform 0.2s; }
+.chapter-link:hover .ch-arrow { transform: translateX(4px); color: var(--accent); }
+
+/* MAIN CONTENT */
+.main { max-width: 760px; margin: 0 auto; padding: 0 32px 120px; position: relative; z-index: 1; }
+
+/* CHAPTER */
+.chapter {
+  padding-top: 80px;
+  margin-bottom: 20px;
+}
+
+.chapter-header {
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ch-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.chapter h2 {
+  font-family: 'Lora', serif;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.chapter-intro {
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 620px;
+}
+
+/* CONCEPT BLOCKS */
+.concept {
+  margin-bottom: 48px;
+}
+
+.concept h3 {
+  font-family: 'Lora', serif;
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 14px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.concept-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.concept p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.concept p strong { color: var(--ink); font-weight: 600; }
+
+/* CALLOUT BOXES */
+.callout {
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 20px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.callout-blue { background: rgba(77,184,255,0.08); border-left: 3px solid var(--accent); color: var(--ink); }
+.callout-green { background: rgba(126,232,162,0.08); border-left: 3px solid var(--accent2); color: var(--ink); }
+.callout-orange { background: rgba(255,179,71,0.08); border-left: 3px solid var(--accent3); color: var(--ink); }
+.callout-purple { background: rgba(196,168,255,0.08); border-left: 3px solid var(--accent5); color: var(--ink); }
+.callout-red { background: rgba(255,107,107,0.08); border-left: 3px solid var(--red); color: var(--ink); }
+
+.callout-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+
+/* ANALOGY BOXES */
+.analogy {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin: 20px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.analogy::before {
+  content: '"';
+  position: absolute;
+  top: -10px;
+  left: 16px;
+  font-family: 'Lora', serif;
+  font-size: 80px;
+  color: var(--border);
+  line-height: 1;
+}
+
+.analogy-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent3);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.analogy p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+  font-style: italic;
+}
+
+/* PROCESS CHAIN */
+.process {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 20px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.process-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.process-step:last-child { border-bottom: none; }
+
+.ps-num {
+  font-family: 'Lora', serif;
+  font-size: 20px;
+  color: var(--border);
+  min-width: 24px;
+  line-height: 1.3;
+}
+
+.ps-content { flex: 1; }
+.ps-title { font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+.ps-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+.process-step.highlighted { background: rgba(77,184,255,0.05); }
+
+/* TERM DEFINITIONS */
+.term-grid {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.term-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.term-name {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--accent);
+  line-height: 1.4;
+}
+
+.term-def {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* COMPARISON */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.compare-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+
+.compare-card h4 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.compare-card.old h4 { color: var(--red); }
+.compare-card.new h4 { color: var(--accent2); }
+
+.compare-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* MUSCLE TABLE */
+.muscle-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.muscle-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.muscle-row:last-child { border-bottom: none; }
+.muscle-row.header { background: var(--surface2); }
+
+.muscle-cell {
+  padding: 11px 14px;
+  border-right: 1px solid var(--border);
+  line-height: 1.5;
+}
+
+.muscle-cell:last-child { border-right: none; }
+.muscle-row.header .muscle-cell { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 600; }
+.muscle-name { font-weight: 600; color: var(--accent); }
+.muscle-action { color: var(--muted); }
+.muscle-status-good { color: var(--accent2); font-weight: 500; }
+.muscle-status-bad { color: var(--red); font-weight: 500; }
+
+/* DIVIDER */
+.chapter-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+  margin: 60px 0;
+}
+
+/* KEY INSIGHT */
+.key-insight {
+  background: var(--surface2);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 28px 0;
+  border: 1px solid var(--border);
+}
+
+.ki-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--accent3);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.key-insight p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+/* BACK TO TOP */
+.back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  margin-top: 48px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  width: 100%;
+  transition: color 0.2s;
+}
+
+.back-top:hover { color: var(--accent); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+@media (max-width: 600px) {
+  .hero, .main { padding-left: 20px; padding-right: 20px; }
+  .compare { grid-template-columns: 1fr; }
+  .muscle-row { grid-template-columns: 1fr; }
+  .muscle-cell { border-right: none; border-bottom: 1px solid var(--border); }
+  .muscle-cell:last-child { border-bottom: none; }
+  .term-card { grid-template-columns: 1fr; gap: 6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero" style="position:relative;z-index:1;">
+  <div class="hero-label">Educational Reference Guide</div>
+  <h1>Understanding<br>Your <em>Shoulder.</em></h1>
+  <p class="hero-sub">A complete educational guide to the concepts, science, and reasoning behind your rehabilitation. Written to be understood, not just followed.</p>
+
+  <div class="hero-chapters">
+    <a href="#ch1" class="chapter-link">
+      <span class="ch-num">01</span>
+      <span class="ch-title">What Your MRI Actually Shows</span>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a href="#ch2" class="chapter-link">
+      <span class="ch-num">02</span>
+      <span class="ch-title">How Shoulder Impingement Works</span>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a href="#ch3" class="chapter-link">
+      <span class="ch-num">03</span>
+      <span class="ch-title">Arthrogenic Muscle Inhibition (AMI)</span>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a href="#ch4" class="chapter-link">
+      <span class="ch-num">04</span>
+      <span class="ch-title">The Scapula & Its Muscles</span>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a href="#ch5" class="chapter-link">
+      <span class="ch-num">05</span>
+      <span class="ch-title">The Stress & Autonomic Layer</span>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a href="#ch6" class="chapter-link">
+      <span class="ch-num">06</span>
+      <span class="ch-title">The Kinetic Chain — Hip to Shoulder</span>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a href="#ch7" class="chapter-link">
+      <span class="ch-num">07</span>
+      <span class="ch-title">Why Stretching Alone Doesn't Work</span>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a href="#ch8" class="chapter-link">
+      <span class="ch-num">08</span>
+      <span class="ch-title">Proprioception & Rebuilding Trust</span>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a href="#ch9" class="chapter-link">
+      <span class="ch-num">09</span>
+      <span class="ch-title">Advanced Concepts — BFR, Motor Imagery, Nutrition</span>
+      <span class="ch-arrow">→</span>
+    </a>
+    <a href="#ch10" class="chapter-link">
+      <span class="ch-num">10</span>
+      <span class="ch-title">How Everything Connects</span>
+      <span class="ch-arrow">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- CHAPTER 1 -->
+<div class="chapter" id="ch1">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 01</div>
+    <h2>What Your MRI<br>Actually Shows</h2>
+    <p class="chapter-intro">Radiology reports are written for clinicians, not patients. Understanding what the language means — and what it doesn't mean — is the foundation of everything else.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> How Radiologists Write Reports</h3>
+    <p>Radiologists are trained to report everything they <em>could</em> be seeing, using cautious language to cover all possibilities. This is not the same as saying something is definitely wrong. It is then the clinician's job to correlate the imaging with your actual symptoms and physical examination.</p>
+    <p>This is why two doctors can look at the same MRI and reach different conclusions — the images alone don't tell the full story.</p>
+    <div class="callout callout-blue">
+      <div class="callout-label">Key Principle</div>
+      The words matter. "Concerning for," "subtle," and "if clinically appropriate" are hedging language — they signal low confidence, not confirmed pathology.
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> Your Three MRI Findings Explained</h3>
+
+    <div class="term-grid">
+      <div class="term-card">
+        <div class="term-name">Subacromial Bursitis</div>
+        <div class="term-def">Inflammation of the bursa — a small fluid-filled sac that sits between the rotator cuff and the acromion bone above it. The bursa's job is to reduce friction during shoulder movement. When inflamed, it swells and takes up space in an already tight area, causing pain. This is typically the primary pain generator and responds very well to treatment. Your cortisone injection targeted this directly.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-name">Supraspinatus & Subscapularis Tendinosis</div>
+        <div class="term-def">Tendinosis (not tendinitis) means degenerative changes in the tendon tissue — wear and disorganization of collagen fibers. It is not acute inflammation. Importantly, the tendons are intact — there are no tears. Tendinosis responds to progressive loading: the mechanical stress of exercise stimulates collagen remodeling and tissue repair. Rest alone does not fix it.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-name">Subtle Labral Irregularity</div>
+        <div class="term-def">The labrum is the cartilage ring that deepens the shoulder socket. The radiologist used the words "subtle irregularity," "concerning for," and "if clinically appropriate" — all hedging language suggesting low confidence. Your doctor examined you in person and determined this was not the clinical driver of your symptoms. The absence of Hill-Sachs or bony Bankart deformity confirms no instability history.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> What Was Ruled Out</h3>
+    <p>Understanding what you <em>don't</em> have is as important as understanding what you do. Through your MRI and clinical self-tests, the following were systematically eliminated:</p>
+    <div class="process">
+      <div class="process-step"><div class="ps-num">✓</div><div class="ps-content"><div class="ps-title">Rotator cuff tears</div><div class="ps-desc">All four tendons intact. Infraspinatus and teres minor described as "unremarkable" — meaning normal.</div></div></div>
+      <div class="process-step"><div class="ps-num">✓</div><div class="ps-content"><div class="ps-title">Bone pathology</div><div class="ps-desc">No fracture, dislocation, avascular necrosis, Hill-Sachs or bony Bankart deformity. Non-hooked acromion means lower structural impingement risk.</div></div></div>
+      <div class="process-step"><div class="ps-num">✓</div><div class="ps-content"><div class="ps-title">Cervical spine (C5/C6)</div><div class="ps-desc">Ruled out by Spurling's test and absence of neurological symptoms. Your pain is shoulder-origin, not neck-origin.</div></div></div>
+      <div class="process-step"><div class="ps-num">✓</div><div class="ps-content"><div class="ps-title">Biceps tendon</div><div class="ps-desc">Ruled out by Speed's test — no pain with resistance, despite anatomical proximity to the labral finding.</div></div></div>
+      <div class="process-step"><div class="ps-num">✓</div><div class="ps-content"><div class="ps-title">Suprascapular nerve compression</div><div class="ps-desc">Ruled out by cross-body stretch screen — no deep aching or burning into the shoulder blade.</div></div></div>
+    </div>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- CHAPTER 2 -->
+<div class="chapter" id="ch2">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 02</div>
+    <h2>How Shoulder<br>Impingement Works</h2>
+    <p class="chapter-intro">Impingement is not a single thing that breaks. It is a mechanical problem — a space problem — that develops when the architecture of the shoulder is disrupted.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> The Subacromial Space</h3>
+    <p>Your shoulder has a narrow tunnel between the top of the humerus (the ball) and the acromion (the roof of bone above). This tunnel — the subacromial space — contains the supraspinatus tendon and the bursa. In a healthy shoulder, there is just enough room for these structures to glide freely during arm movement.</p>
+    <div class="analogy">
+      <div class="analogy-label">Think of it this way</div>
+      <p>Imagine pulling a rope through a tube. If the tube is wide enough, the rope glides smoothly. If something narrows the tube — swelling, poor positioning, muscle imbalance — the rope pinches against the tube wall every time you pull it through. Over time the rope and the tube both get irritated. That pinching is impingement.</p>
+    </div>
+    <p>The subacromial space can be narrowed by several things: inflammation and swelling of the bursa, poor positioning of the humeral head (too high, not centered), and poor scapular mechanics that fail to elevate the roof during arm movement.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent3)"></span> The Role of the Rotator Cuff</h3>
+    <p>The rotator cuff has two jobs, not one. Most people think of it as a movement muscle — it rotates the arm. But its primary job is actually <strong>compression and centering</strong>: it holds the humeral head down and centered in the socket throughout movement.</p>
+    <p>When the rotator cuff is weak, inhibited, or poorly coordinated, the larger deltoid muscle takes over. The deltoid pulls the humeral head straight up — compressing everything in the subacromial space instead of rotating it cleanly. This is the mechanical origin of most impingement.</p>
+    <div class="callout callout-orange">
+      <div class="callout-label">Why External Rotation is the Most Important Exercise</div>
+      The infraspinatus and teres minor — trained by side-lying external rotation — are the primary depressors of the humeral head. They physically pull the ball down and away from the roof during arm movement, creating subacromial space. No other exercise does this as specifically.
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> Scapulohumeral Rhythm</h3>
+    <p>Healthy shoulder movement is actually two joints working in a coordinated ratio. For every 2° the humerus elevates, the scapula should rotate upward 1°. This is called scapulohumeral rhythm. When the ratio is disrupted — usually because the scapula rotates too little, too late, or incorrectly — the subacromial space closes prematurely during arm elevation.</p>
+    <p>Your subtle scapular winging confirmed that this rhythm is disrupted on your left side. The scapula is not rotating correctly, so even if everything else were perfect, the space collapses during overhead movement.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> The Posterior Capsule Connection</h3>
+    <p>The posterior capsule is the back wall of the shoulder joint's lining. When it tightens — which happens gradually through heavy pressing, sitting, and guarded movement — it creates a <strong>cam effect</strong> that pushes the humeral head forward and upward in the socket during arm elevation.</p>
+    <p>This is why the sleeper stretch is so fundamental. It's not just a general stretch — it specifically releases the posterior capsule, allowing the humeral head to stay centered rather than riding upward into the roof during movement.</p>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- CHAPTER 3 -->
+<div class="chapter" id="ch3">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 03</div>
+    <h2>Arthrogenic Muscle<br>Inhibition (AMI)</h2>
+    <p class="chapter-intro">This is the concept you identified yourself — and it is one of the most important and least-discussed phenomena in joint rehabilitation.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent5)"></span> What AMI Is</h3>
+    <p>Arthrogenic Muscle Inhibition is a <strong>presynaptic reflex inhibition</strong> of the muscles surrounding an injured joint. In plain language: when a joint is damaged or inflamed, the nervous system deliberately turns down the neural drive to the surrounding muscles. Not because the muscles are damaged — but as a protective mechanism to prevent further harm to the joint.</p>
+    <div class="analogy">
+      <div class="analogy-label">Think of it this way</div>
+      <p>Your nervous system has a circuit breaker for each joint. When it detects joint damage — inflammation, effusion, pain — it trips the breaker on the surrounding muscles. The muscles don't lose their capacity. They lose their permission to fire at full capacity. The circuit breaker stays tripped even after the original damage heals, because no one has reset it.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent5)"></span> The Neural Mechanism</h3>
+    <p>Here's what actually happens at the nervous system level. When your shoulder joint has inflammation or effusion, the joint's mechanoreceptors — sensory receptors embedded in the joint capsule — fire abnormally. This abnormal afferent (incoming) signal travels to the spinal cord, where it activates inhibitory interneurons. These interneurons then suppress the motor neurons supplying the shoulder muscles. Less motor neuron activity means less muscle contraction.</p>
+    <div class="process">
+      <div class="process-step highlighted"><div class="ps-num">1</div><div class="ps-content"><div class="ps-title">Joint inflammation / damage</div><div class="ps-desc">Mechanoreceptors in the joint capsule begin firing abnormally due to swelling, pain, or tissue damage.</div></div></div>
+      <div class="process-step"><div class="ps-num">2</div><div class="ps-content"><div class="ps-title">Abnormal afferent signal</div><div class="ps-desc">These signals travel up to the spinal cord, carrying the message that the joint is compromised.</div></div></div>
+      <div class="process-step"><div class="ps-num">3</div><div class="ps-content"><div class="ps-title">Inhibitory interneurons activate</div><div class="ps-desc">The spinal cord responds by activating neurons whose job is to suppress motor output to the surrounding muscles.</div></div></div>
+      <div class="process-step"><div class="ps-num">4</div><div class="ps-content"><div class="ps-title">Motor neuron pool suppressed</div><div class="ps-desc">Fewer motor neurons are available for voluntary recruitment — the muscle cannot contract fully even if you try hard.</div></div></div>
+      <div class="process-step highlighted"><div class="ps-num">5</div><div class="ps-content"><div class="ps-title">Atrophy and weakness</div><div class="ps-desc">A muscle that cannot be fully recruited cannot maintain its mass or strength. The visible size difference you see is neurological, not just disuse.</div></div></div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent5)"></span> Why It Persists After Healing</h3>
+    <p>The most frustrating aspect of AMI is that it can persist long after the original joint injury has settled. The inhibitory interneurons remain activated. The nervous system has adapted to treat this joint as a threat — and that threat assessment doesn't automatically update when the tissue heals.</p>
+    <p>This is why traditional rehabilitation often fails to fully resolve muscle weakness and atrophy. Strengthening exercises alone cannot overcome a circuit breaker that hasn't been reset. You are trying to recruit motor neurons that the spinal cord is actively suppressing.</p>
+    <div class="key-insight">
+      <div class="ki-label">Key Insight</div>
+      <p>The smaller, weaker left side you can see is not primarily a muscle problem. It is a nervous system problem. The muscle has the capacity — it lacks the neural permission. Restoring that permission is the goal of the neuromuscular layer of your protocol.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent5)"></span> How to Overcome AMI</h3>
+    <p>Because AMI operates at the spinal cord level, interventions need to either reduce the inhibitory signal or bypass it. Research supports several approaches:</p>
+    <div class="term-grid">
+      <div class="term-card">
+        <div class="term-name">Cryotherapy (Ice)</div>
+        <div class="term-def">Focal cooling of the joint temporarily slows the abnormal mechanoreceptor firing — reducing the inhibitory signal at its source. Applied before exercise, it creates a window of reduced inhibition during which the muscles can be recruited more fully.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-name">TENS</div>
+        <div class="term-def">High-frequency transcutaneous electrical stimulation masks the inhibitory signals by flooding the spinal cord with competing sensory input — essentially drowning out the suppression signal. The effect is temporary but useful before training sessions.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-name">Proprioceptive Training</div>
+        <div class="term-def">Sending high volumes of accurate sensory input from the joint retrains the mechanoreceptors to fire normally — gradually reducing the inhibitory signal over time. This is why joint position sense drills and perturbation training are core to the protocol.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-name">Graded Loading</div>
+        <div class="term-def">Progressive successful loading of the joint provides repeated evidence to the nervous system that the joint is safe and functional. Each pain-free rep at a new load level reduces the threat assessment slightly. Over many sessions this cumulatively reduces AMI.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-name">Blood Flow Restriction</div>
+        <div class="term-def">BFR allows hypertrophic stimulus at loads too low to trigger AMI's suppression. The metabolite accumulation from venous restriction creates growth signals the nervous system doesn't identify as threatening — providing muscle mass stimulus without provoking the inhibition response.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-name">Motor Imagery</div>
+        <div class="term-def">Mental rehearsal of movement activates the motor cortex above the level of AMI's spinal inhibition. Imagery partially bypasses the circuit breaker by stimulating cortical motor pathways that feed into the system above the point of suppression.</div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- CHAPTER 4 -->
+<div class="chapter" id="ch4">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 04</div>
+    <h2>The Scapula<br>& Its Muscles</h2>
+    <p class="chapter-intro">The scapula is not a passive bone. It is a dynamic platform that must move precisely for the shoulder to function. Understanding the muscles that control it explains most of your current dysfunction.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> The Scapular Force Couple</h3>
+    <p>The scapula is controlled by three muscles working as a team — a "force couple." For the scapula to rotate upward correctly during arm elevation (opening the subacromial space), all three must fire in the right sequence and proportion. When the balance is disrupted, the scapula moves incorrectly and impingement follows.</p>
+    <div class="muscle-list">
+      <div class="muscle-row header">
+        <div class="muscle-cell">Muscle</div>
+        <div class="muscle-cell">Role in Force Couple</div>
+        <div class="muscle-cell">Your Status</div>
+      </div>
+      <div class="muscle-row">
+        <div class="muscle-cell"><span class="muscle-name">Upper Trapezius</span></div>
+        <div class="muscle-cell muscle-action">Elevates and upwardly rotates scapula</div>
+        <div class="muscle-cell"><span class="muscle-status-bad">Overactive — dominant. Elevated by chronic stress. Suppresses lower trap and serratus.</span></div>
+      </div>
+      <div class="muscle-row">
+        <div class="muscle-cell"><span class="muscle-name">Lower Trapezius</span></div>
+        <div class="muscle-cell muscle-action">Depresses and upwardly rotates scapula</div>
+        <div class="muscle-cell"><span class="muscle-status-bad">Underactive — suppressed by upper trap dominance. The most underworked muscle in impingement.</span></div>
+      </div>
+      <div class="muscle-row">
+        <div class="muscle-cell"><span class="muscle-name">Serratus Anterior</span></div>
+        <div class="muscle-cell muscle-action">Protracts and upwardly rotates scapula, anchors it to ribcage</div>
+        <div class="muscle-cell"><span class="muscle-status-bad">Underactive — inhibited by tight pec minor. Confirmed by subtle scapular winging.</span></div>
+      </div>
+    </div>
+    <p style="margin-top:14px;">When upper trap is dominant and the others are inhibited, the scapula <em>elevates</em> instead of <em>rotating</em>. The subacromial roof rises with the arm instead of staying clear of the humeral head — causing impingement at every elevation.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent3)"></span> The Pec Minor Problem</h3>
+    <p>The pectoralis minor is a small muscle running from your ribs to the coracoid process (a hook of bone on the front of your scapula). When it shortens — which happens reliably with desk sitting — it physically pulls the coracoid process forward and down. This tips the entire scapula into anterior tilt and downward rotation.</p>
+    <p>The consequence is threefold: the subacromial space collapses on the front side, the glenoid fossa tilts so the socket faces more downward (reducing stability), and the serratus anterior is placed at a mechanical disadvantage and becomes reciprocally inhibited.</p>
+    <div class="callout callout-orange">
+      <div class="callout-label">The Desk Sitting Loop</div>
+      Sitting shortens the pec minor → pec minor pulls scapula into anterior tilt → serratus anterior is inhibited → winging develops → subacromial space collapses → impingement worsens. Every hour of sitting without a reset runs this loop.
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent3)"></span> Scapular Winging Explained</h3>
+    <p>In a healthy shoulder, the scapula lies flat against the ribcage. The serratus anterior — running from the lateral ribs around to the medial border of the scapula — acts like an anchor, pressing the scapula against the ribcage during all arm movements.</p>
+    <p>When the serratus is weak or inhibited, it loses this anchoring ability. The inner border or inferior angle of the scapula lifts away from the ribcage — the "wing" you can see as a subtle prominence on your left side. This winging means every pressing and overhead movement is happening on an unstable, incorrectly positioned platform.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> The Levator Scapulae</h3>
+    <p>The levator scapulae runs from the upper cervical vertebrae (C1–C4) down to the superior angle of the scapula. Its action is to <strong>elevate and downwardly rotate</strong> the scapula — which is the opposite of what you need during arm elevation. A tight, overactive levator actively works against upward rotation with every overhead movement.</p>
+    <p>Your post-workout levator tightness is a direct consequence of upper trap and levator being recruited as stress muscles throughout the day. By the time you finish training, they have been repeatedly contracted both by stress and by compensatory movement patterns during exercise.</p>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- CHAPTER 5 -->
+<div class="chapter" id="ch5">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 05</div>
+    <h2>The Stress &<br>Autonomic Layer</h2>
+    <p class="chapter-intro">This is the layer most rehabilitation programs completely miss. Your shoulder is not just a mechanical problem — it is a nervous system problem, and your nervous system is being continuously driven by chronic stress.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent4)"></span> The Sympathetic Nervous System & Posture</h3>
+    <p>The autonomic nervous system has two states: sympathetic (fight-or-flight, alert, activated) and parasympathetic (rest-and-digest, calm, recovered). Chronic stress — like the sustained pressure of school and academic life — keeps the sympathetic system in a state of low-level continuous activation.</p>
+    <p>One of the physical signatures of sympathetic activation is a specific postural response: <strong>shoulders elevate toward the ears, the neck shortens, and the upper trapezius and levator scapulae contract</strong>. This is the hardwired bracing posture your body adopts when it perceives threat. You are experiencing this consciously when you catch yourself shrugging — but it is happening at lower levels continuously.</p>
+    <div class="key-insight">
+      <div class="ki-label">Why You Never Fully Recover Between Sessions</div>
+      <p>Your cortisone shot and PT addressed the structural and neuromuscular layers. But chronic sympathetic activation continuously reloads the upper trap and levator throughout the day — faster than your exercises can calm them. The exercises open the door. The stress keeps closing it.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent4)"></span> Breathing and the Upper Trap</h3>
+    <p>The diaphragm is the primary breathing muscle. In a well-functioning breathing pattern, it descends on each inhale, expanding the belly outward as the lungs fill. The upper chest, shoulders, and neck remain relatively still.</p>
+    <p>Under stress, breathing shifts upward. The scalenes, upper trapezius, and levator scapulae become accessory breathing muscles — recruited on every breath to help lift the ribcage. A normal resting breathing rate is 12–16 breaths per minute. That means potentially <strong>over 15,000 upper trap contractions per day</strong> when breathing is shifted upward.</p>
+    <p>Your test showed roughly equal chest and belly movement — meaning you're not a pure upper chest breather, but under stress and during exertion you almost certainly shift upward. This is when the breathing pattern most actively compounds your shoulder dysfunction.</p>
+    <div class="callout callout-purple">
+      <div class="callout-label">Why the 4-count inhale / 6-count exhale works</div>
+      The longer exhale activates the parasympathetic nervous system through vagal stimulation — specifically, the extended exhalation increases heart rate variability in a way that signals the brain to reduce sympathetic tone. This directly and measurably reduces upper trap resting activation. It is not relaxation theater — it is a physiological intervention.
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent4)"></span> The Shrug as a Conditioned Response</h3>
+    <p>The unconscious shoulder elevation you catch yourself doing is a <strong>conditioned stress response</strong>. Over months and years of sustained stress, the nervous system has associated the stress state with this protective posture so reliably that it now triggers the posture automatically — without conscious awareness, without actual physical threat.</p>
+    <p>This is neuroplasticity working against you. But neuroplasticity works in both directions. Every time you consciously interrupt the shrug with a shoulder drop and a diaphragmatic breath, you are providing the nervous system with competing evidence — associating the stressor with a different physical state. Over weeks of consistent practice, the default resting position genuinely changes.</p>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- CHAPTER 6 -->
+<div class="chapter" id="ch6">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 06</div>
+    <h2>The Kinetic Chain —<br>Hip to Shoulder</h2>
+    <p class="chapter-intro">The fact that both your shoulder and hip problems are on the left side is not coincidence. It is one kinetic chain dysfunction expressing itself at multiple levels simultaneously.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> What Is the Kinetic Chain?</h3>
+    <p>The kinetic chain is the concept that the body's joints and segments are mechanically linked — force, movement, and dysfunction travel through connected structures. When pressing a barbell, for example, force is transmitted from your feet through your legs, hips, core, thoracic spine, and shoulder. If any link in the chain is dysfunctional, the chain either leaks energy or compensates by overloading another segment.</p>
+    <p>In your case, the chain is disrupted at the left hip — and the disruption travels upward through every level to emerge as shoulder impingement at the top.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent3)"></span> The Iliopsoas — The Missing Link</h3>
+    <p>The iliopsoas is actually two muscles — the iliacus and the psoas major — that share a common tendon. The psoas major is anatomically unique: it is the <strong>only muscle in the body that directly connects the thoracic spine to the lower limb</strong>. It originates from the lateral bodies of T12 through L5 — meaning it attaches directly to the thoracic spine at its upper end — and runs down through the pelvis to attach to the lesser trochanter of the femur.</p>
+    <p>Your snapping hip confirms a tight iliopsoas. When this tendon is tight, it snaps over the iliopectineal eminence (a bony ridge on the pelvis) as the hip moves from flexion to extension — producing the pop you experience when lowering your leg.</p>
+    <div class="process">
+      <div class="process-step highlighted"><div class="ps-num">1</div><div class="ps-content"><div class="ps-title">Tight left psoas from desk sitting</div><div class="ps-desc">Prolonged hip flexion shortens the iliopsoas. The snapping tendon and front/inner hip location confirm this.</div></div></div>
+      <div class="process-step"><div class="ps-num">2</div><div class="ps-content"><div class="ps-title">Anterior pelvic tilt on the left</div><div class="ps-desc">A tight psoas pulls the front of the pelvis downward, rotating it into anterior tilt on the left side.</div></div></div>
+      <div class="process-step"><div class="ps-num">3</div><div class="ps-content"><div class="ps-title">Left lumbar rotation reduced</div><div class="ps-desc">The psoas compresses and sidebends the lumbar spine left, restricting rotation to that side.</div></div></div>
+      <div class="process-step"><div class="ps-num">4</div><div class="ps-content"><div class="ps-title">Left thoracic compensation</div><div class="ps-desc">Reduced lumbar rotation forces the thoracic spine to compensate — it stiffens and loses left rotation and extension. This is the same thoracic restriction being addressed with the foam roller.</div></div></div>
+      <div class="process-step"><div class="ps-num">5</div><div class="ps-content"><div class="ps-title">Left scapular platform disrupted</div><div class="ps-desc">A restricted, kinked thoracic spine cannot provide a stable, correctly oriented platform for the left scapula.</div></div></div>
+      <div class="process-step highlighted"><div class="ps-num">6</div><div class="ps-content"><div class="ps-title">Left shoulder impingement</div><div class="ps-desc">Compromised scapular mechanics → subacromial space collapses → bursitis, tendinosis, and all downstream findings.</div></div></div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> Reciprocal Inhibition at the Hip</h3>
+    <p>Just as the tight pec minor reciprocally inhibits the serratus anterior at the shoulder, the tight left psoas reciprocally inhibits the left gluteus medius and maximus at the hip. Reciprocal inhibition is a neurological reflex: when a muscle contracts, the nervous system automatically reduces activity in its antagonist (opposing muscle) to allow smooth movement.</p>
+    <p>A chronically tight psoas chronically inhibits the glutes. This is the same AMI logic applied to the hip — the left glute is likely underactivating not because it's weak, but because the nervous system is suppressing it in response to the tight psoas. Weak left hip abductors then cause lateral pelvic shift during pressing and squatting, adding another dysfunctional input to the kinetic chain.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> Why Core Matters for Your Shoulder</h3>
+    <p>During pressing movements, force travels from the ground through the legs, into the hips, through the core, and up to the shoulder. The core's job in this chain is to act as a rigid link — transferring force without leaking energy or allowing the spine to move.</p>
+    <p>Without adequate core stability, the ribcage flares upward during pressing. A flared ribcage flattens the thoracic curve — which tilts the scapula forward — which collapses the subacromial space. You spend energy in the primer opening up the thoracic spine, then lose it rep by rep because the core isn't holding the ribcage down under load.</p>
+    <p>The dead bug exercise trains anti-extension stability — specifically the ability to keep the ribcage down and lower back neutral when the limbs are moving. This directly addresses the mechanism by which a weak core undermines your shoulder mechanics during training.</p>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- CHAPTER 7 -->
+<div class="chapter" id="ch7">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 07</div>
+    <h2>Why Stretching Alone<br>Doesn't Work</h2>
+    <p class="chapter-intro">This is one of the most important conceptual shifts in modern movement science — and understanding it explains why your previous PT produced temporary improvement that didn't fully stick.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> The Old Model vs The New Model</h3>
+    <div class="compare">
+      <div class="compare-card old">
+        <h4>Old Model</h4>
+        <p>Flexibility is a tissue problem. Muscles and capsules are too short, so we stretch them longer. Hold the stretch, lengthen the tissue, gain range of motion.</p>
+      </div>
+      <div class="compare-card new">
+        <h4>New Model</h4>
+        <p>The nervous system controls range of motion as a gating mechanism. It grants access only to ranges where it believes the body has sufficient strength and control to protect the joint.</p>
+      </div>
+    </div>
+    <p style="margin-top:14px;">Passive stretching produces temporary gains that disappear because you are temporarily overriding the gate without convincing the nervous system to leave it open. The nervous system reasserts the restriction within hours because nothing has changed its threat assessment of that range.</p>
+    <div class="analogy">
+      <div class="analogy-label">Think of it this way</div>
+      <p>Your range of motion is a door that the nervous system keeps locked for ranges it considers dangerous. Passive stretching forces the door open temporarily — but the nervous system just locks it again. Strength training at end ranges earns a key. The door stays open because the nervous system now has evidence that the range is safe and controlled.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> PAILs — Progressive Angular Isometric Loading</h3>
+    <p>PAILs is a technique developed within Functional Range Conditioning by Dr. Andreo Spina. At the end of a stretch position, instead of passively holding, you contract the muscle being stretched — pushing into the stretch against immovable resistance. This does two things simultaneously:</p>
+    <div class="process">
+      <div class="process-step"><div class="ps-num">1</div><div class="ps-content"><div class="ps-title">Builds strength in the lengthened position</div><div class="ps-desc">The muscle is being trained to produce force at a length it has never been required to work at before. This is end-range strength — the literal missing component of passive stretching.</div></div></div>
+      <div class="process-step highlighted"><div class="ps-num">2</div><div class="ps-content"><div class="ps-title">Signals neurological safety</div><div class="ps-desc">Force production at an end range tells the nervous system: "I can control this position." The threat assessment of that range decreases. The gate begins to open permanently.</div></div></div>
+    </div>
+    <p>Start PAILs at approximately 20% of maximum effort. The goal is not maximum contraction — it is sustained, progressive loading that the nervous system can adapt to. Build to 30–40% over 15–20 seconds. No movement occurs — the resistance is immovable.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> RAILs — Regressive Angular Isometric Loading</h3>
+    <p>Immediately after PAILs, RAILs trains the opposing muscle — contracting it to actively pull yourself deeper into the range. If PAILs is "I can produce force here," RAILs is "I can actively move through here." Together they train both sides of the joint's capacity at the new end range.</p>
+    <p>The sequence — passive stretch → PAILs → RAILs — effectively teaches the nervous system that the new range is both accessible and controllable. This is why the gains from this approach are permanent rather than temporary: you've earned the range neurologically, not just forced the tissue temporarily.</p>
+    <div class="callout callout-green">
+      <div class="callout-label">Applied to Your Protocol</div>
+      Every stretch in your plan includes PAILs and RAILs. The sleeper stretch PAILs directly builds strength in shoulder internal rotation at end range — the exact range AMI has been restricting. The psoas PAILs simultaneously lengthens the psoas and activates the glute that has been neurologically suppressed by it. Each pair addresses both the tissue and the nervous system simultaneously.
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent3)"></span> End-Range Isometrics as AMI Treatment</h3>
+    <p>This concept applies beyond stretching. Producing force isometrically at ranges the nervous system currently restricts directly reduces AMI in those ranges. The logic is identical: force production at a threatening range provides evidence of safety, reducing the threat assessment, reducing the inhibition.</p>
+    <p>The three end-range isometrics in your primer — external rotation at 90° abduction, horizontal extension, and overhead reach — specifically target the exact ranges where impingement occurs and where AMI is most active. They are not warm-up exercises in the traditional sense. They are direct neurological interventions targeted at the source of your restriction.</p>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- CHAPTER 8 -->
+<div class="chapter" id="ch8">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 08</div>
+    <h2>Proprioception &<br>Rebuilding Trust</h2>
+    <p class="chapter-intro">Proprioception is the body's ability to sense the position and movement of its own joints. When it degrades, the nervous system cannot trust the joint — and responds by restricting it further.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> What Proprioception Is</h3>
+    <p>Every joint contains mechanoreceptors — sensory nerve endings embedded in the capsule, ligaments, and tendons. These receptors continuously send positional information to the nervous system: where is this joint in space, how fast is it moving, how much force is going through it. This constant stream of information is proprioception.</p>
+    <p>In a healthy joint, proprioception is accurate and reliable. The nervous system trusts the information, grants the joint full access to its range of motion, and allows full muscle recruitment around it. When the joint is damaged or inflamed, the mechanoreceptors fire abnormally — sending inaccurate signals. The nervous system responds to unreliable data the only way it can: by reducing its trust in the joint and restricting its use.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> The Brain-Joint Map</h3>
+    <p>Your brain maintains a detailed map of your body — the somatosensory cortex. Each body part occupies a portion of this cortical map in proportion to how much sensory input it typically sends and receives. A joint that sends reliable, high-volume proprioceptive signals maintains its cortical representation. A joint that has been injured, guarded, and used less sends fewer and less reliable signals — and its cortical representation shrinks.</p>
+    <p>This cortical remapping is part of why the affected shoulder feels different from the healthy one — not just weaker, but somehow less present, less reliable, less "yours." The brain's representation of that shoulder has literally diminished through disuse and injury.</p>
+    <div class="callout callout-blue">
+      <div class="callout-label">Why Joint Position Sense Drills Work</div>
+      The eyes-closed position matching drill directly trains the accuracy of proprioceptive feedback from the shoulder. Each repetition — raising the arm to a target angle without visual feedback, then checking — sends training signal to the mechanoreceptors and their cortical connections. Consistent practice rebuilds the brain's map of the shoulder, restoring its neurological representation.
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> Kinesiophobia — The Fear of Movement</h3>
+    <p>Kinesiophobia is the technical term for what you described as your body "not trusting the joint." After a period of pain and restricted movement, the nervous system develops a conditioned fear response to certain movements — anticipating pain or damage before it occurs. This anticipatory response triggers protective muscle guarding and movement restriction even in the absence of actual threat.</p>
+    <p>Kinesiophobia operates through the same mechanism as AMI — it is the cortical component of neural inhibition. The solution is graded exposure: progressive, successful movement experiences that provide repeated evidence to the nervous system that the movement is safe. Each pain-free rep at a new load or range is one data point of safety. Over many sessions, the accumulated evidence overrides the conditioned fear response.</p>
+    <div class="analogy">
+      <div class="analogy-label">Think of it this way</div>
+      <p>The nervous system is a scientist evaluating a hypothesis: "this joint is dangerous." Graded loading is your experiment. Every successful, pain-free rep is a data point that challenges the hypothesis. The nervous system updates its model slowly — but consistently and permanently, given enough evidence.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> Perturbation Training</h3>
+    <p>Joint stability under load has two components: planned stability (consciously controlling a movement) and reactive stability (automatically protecting the joint from unexpected forces). The "catch" reflex — the rapid, involuntary muscle response that protects a joint from sudden perturbation — is mediated by proprioceptive pathways that are degraded by AMI.</p>
+    <p>Perturbation training — applying unpredictable, varied forces to the joint and requiring it to resist and maintain position — specifically trains the reactive stability pathways. You cannot train these pathways with predictable, controlled exercises alone. The unpredictability is the mechanism: it forces the nervous system to rebuild automatic protective responses rather than relying on conscious control.</p>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- CHAPTER 9 -->
+<div class="chapter" id="ch9">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 09</div>
+    <h2>Advanced Concepts —<br>BFR, Motor Imagery,<br>Nutrition</h2>
+    <p class="chapter-intro">Three evidence-based tools that most rehabilitation programs don't include — each addressing a specific gap that standard exercise cannot fill.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent5)"></span> Blood Flow Restriction Training</h3>
+    <p>Blood flow restriction training applies a cuff to partially restrict venous outflow from a limb during low-load exercise. The blood pools in the muscle, causing metabolite accumulation (lactate, hydrogen ions, and others). This metabolite buildup is detected by sensors in the muscle and triggers the same hormonal and cellular cascade that normally requires heavy loading to produce — including growth hormone release, mTOR activation, and satellite cell recruitment.</p>
+    <p>The result: hypertrophic stimulus at 20–30% of 1RM. Standard hypertrophy requires 60–80% of 1RM. For a muscle affected by AMI, loads at 60–80% of 1RM are neurologically suppressed — the inhibition increases with higher perceived threat. BFR delivers the growth signal below the threat threshold.</p>
+    <div class="callout callout-purple">
+      <div class="callout-label">Why This Closes the Size Gap</div>
+      Your visible atrophy is partly true atrophy (disuse) and partly neurogenic atrophy (AMI-driven suppression). BFR addresses the true atrophy by providing hypertrophic stimulus at unthreatening loads. As AMI simultaneously reduces through proprioceptive and graded loading work, the neurogenic component resolves. The combination accelerates the closing of the size difference significantly faster than either approach alone.
+    </div>
+    <p>The 30/15/15/15 rep scheme with 30-second rest periods maximizes metabolite accumulation by preventing full washout between sets — this is what distinguishes therapeutic BFR from simply using light weight.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent5)"></span> Motor Imagery</h3>
+    <p>When you vividly imagine a movement — especially from a first-person, kinesthetic perspective — functional MRI studies show activation of the same primary motor cortex regions involved in actual execution of the movement. The signal is weaker than actual movement, but it is the same cortical map being activated.</p>
+    <p>This matters because AMI operates primarily at the spinal cord level — the inhibitory interneurons suppress motor neuron output below the cortex. Motor imagery activates the motor cortex <em>above</em> this inhibitory gate. It partially maintains and strengthens the cortical motor pathways to the inhibited muscles in a way that physical exercise alone cannot achieve when the joint is being avoided or restricted.</p>
+    <p>Additionally, motor imagery done before training has been shown to improve actual motor unit recruitment during subsequent physical exercise — suggesting it genuinely "primes" the neural pathways before loading.</p>
+    <div class="callout callout-purple">
+      <div class="callout-label">Why First-Person Perspective Matters</div>
+      Third-person imagery (watching yourself from outside) activates visual cortex predominantly. First-person kinesthetic imagery (feeling the movement from inside your body) activates the motor and somatosensory cortex — the areas directly relevant to motor control and proprioception. The perspective is not stylistic — it determines which neural circuits are trained.
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent3)"></span> Collagen Nutrition for Tendon Healing</h3>
+    <p>Tendons are primarily composed of type I collagen organized into hierarchical fibers. Tendinosis involves the disorganization and degradation of this collagen — the fibers lose their parallel alignment and the tissue loses its mechanical properties. Exercise stimulates tendon remodeling by applying mechanical load, which signals tenocytes (tendon cells) to produce new collagen.</p>
+    <p>However, collagen synthesis requires amino acid precursors — specifically glycine, proline, and hydroxyproline. Research by Keith Baar demonstrated that ingesting 15g of hydrolyzed collagen or gelatin before exercise significantly increases collagen synthesis markers in the circulation during the subsequent loading period.</p>
+    <p>The timing is the critical variable: <strong>collagen synthesis peaks in the hour after mechanical loading, and the precursors must already be circulating when that window opens</strong>. Taking collagen after exercise misses the window. Taking it 45–60 minutes before exercise ensures peak circulating levels coincide with peak synthesis activity.</p>
+    <p>Vitamin C is a required cofactor for the hydroxylation of proline — a critical step in collagen formation. Without adequate Vitamin C, the collagen synthesis pathway is rate-limited regardless of amino acid availability. The 50mg dose in the protocol is sufficient to ensure this step is not the bottleneck.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent3)"></span> Eccentric Cross-Exercise</h3>
+    <p>The motor cortex is connected bilaterally — pathways from one hemisphere influence motor output on both sides of the body. When you perform eccentric (slow lowering) exercise with the healthy right arm, the activated motor pathways have a measurable spillover effect on the motor neuron pool of the contralateral (left) arm.</p>
+    <p>This effect — sometimes called the "cross-education" or "cross-transfer" phenomenon — is larger for eccentric than concentric contractions, likely because eccentric work produces stronger motor cortex activation. For a limb affected by AMI where voluntary exercise is producing submaximal motor neuron recruitment, cross-exercise from the healthy side provides supplemental cortical drive that partially bypasses the inhibition.</p>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- CHAPTER 10 -->
+<div class="chapter" id="ch10">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 10</div>
+    <h2>How Everything<br>Connects</h2>
+    <p class="chapter-intro">Every concept in this guide feeds into the others. This chapter shows the complete picture — why your protocol is designed the way it is, and why each piece matters to the whole.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> The Five Layers and Their Relationships</h3>
+    <p>Your problem has five distinct but deeply interconnected layers. Standard rehabilitation addresses Layer 1. Good rehabilitation addresses Layers 1–3. Your protocol addresses all five — because failing to address any one of them allows it to continuously reload the others.</p>
+
+    <div class="process">
+      <div class="process-step highlighted">
+        <div class="ps-num">5</div>
+        <div class="ps-content">
+          <div class="ps-title">Autonomic (Stress Layer) — The continuous driver</div>
+          <div class="ps-desc">Chronic stress keeps the sympathetic system elevated → upper trap and levator are continuously contracted → they suppress lower trap and serratus → scapular mechanics worsen → impingement persists. This layer reloads all others throughout the day, every day. It is why progress plateaus despite doing the right exercises.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">4</div>
+        <div class="ps-content">
+          <div class="ps-title">Compensatory (Muscle Imbalance) — The local driver</div>
+          <div class="ps-desc">Upper trap dominance suppresses lower trap and serratus, disrupting the force couple. The scapula elevates instead of rotating upward. The subacromial space collapses on every arm elevation. Fed by Layer 5 from above and Layer 2 from below.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">3</div>
+        <div class="ps-content">
+          <div class="ps-title">Neuromuscular (AMI & Proprioception) — The consequence</div>
+          <div class="ps-desc">Joint inflammation triggers AMI, suppressing all shoulder muscles. Poor proprioception means the nervous system can't trust the joint. Kinesiophobia develops. The visible size difference appears. The joint feels unreliable under load.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="ps-num">2</div>
+        <div class="ps-content">
+          <div class="ps-title">Mechanical (Tightness & Stiffness) — The foundation</div>
+          <div class="ps-desc">Tight posterior capsule pushes the humeral head upward. Tight pec minor tips the scapula forward. Tight left psoas disrupts the entire left kinetic chain from the hip up. Stiff thoracic spine provides a compromised platform for the scapula.</div>
+        </div>
+      </div>
+      <div class="process-step highlighted">
+        <div class="ps-num">1</div>
+        <div class="ps-content">
+          <div class="ps-title">Structural (MRI Findings) — The visible result</div>
+          <div class="ps-desc">Subacromial bursitis, supraspinatus and subscapularis tendinosis, subtle labral irregularity. These are the downstream consequences of all layers above — not the cause, but the result of long-standing mechanical and neuromuscular dysfunction.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> Why the Protocol Is Ordered the Way It Is</h3>
+    <p>The pre-session primer begins with the stress layer (upper trap release, breathing reset) before any mechanical work — because there is no point activating the correct muscles if the wrong muscles are neurologically dominant from a day of stress. The nervous system must be downregulated before the mechanical corrections can take effect.</p>
+    <p>Mechanical corrections (sleeper stretch, pec minor, thoracic) come next — because proprioceptive and loading work performed on a mechanically restricted joint provides less benefit than the same work performed on a joint with adequate mobility. Space must be created before the joint can be trained to use it.</p>
+    <p>Proprioceptive activation (joint position drills, end-range isometrics) comes after mechanical work and before loading — because the nervous system's threat assessment of the joint must be reduced before it will allow adequate motor unit recruitment during exercise.</p>
+    <p>Loading (pattern rehearsal, working sets) comes last — because all of the preceding work has prepared the nervous system to allow fuller recruitment, more accurate movement, and less inhibition during the actual training stimulus.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent3)"></span> The Desk Habit Logic</h3>
+    <p>The desk habits are not optional additions — they are the mechanism by which the day's training gains survive until the next session. Without them, hours of sitting continuously reload the pec minor tightness and psoas tightness that the morning's stretching addressed. The stress of studying continuously reloads the upper trap elevation that the primer worked to reduce. By the time the next training session arrives, the mechanical and autonomic state has returned to baseline.</p>
+    <p>The desk resets — done every 60–90 minutes — interrupt this reloading cycle. They are not as thorough as the full primer, but they prevent the full regression. The net effect over days and weeks is a genuinely higher baseline — the starting state before each session is better than it was before, rather than the same.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> Why Consistency Beats Intensity</h3>
+    <p>Every concept in this guide involves neurological adaptation — the nervous system updating its model of the joint, its threat assessment, its motor patterns, its cortical maps. Neurological adaptation is driven by <strong>frequency and consistency of signal</strong>, not by the magnitude of any single stimulus. Ten minutes of correct work every day produces more neurological change than an hour of intense work once a week.</p>
+    <p>This is the scientific basis for the protocol's emphasis on daily habits over maximal sessions. The sleeper stretch done every day — even on rest days — provides daily input to the posterior capsule's mechanoreceptors. Daily joint position drills provide daily cortical remapping signal. Daily diaphragmatic breathing practice provides daily autonomic training. The accumulation of consistent signal over weeks and months is what produces permanent change.</p>
+    <div class="key-insight">
+      <div class="ki-label">The Most Important Thing</div>
+      <p>You came to understand that your body doesn't trust your shoulder. Trust is rebuilt through evidence — accumulated, repeated, consistent evidence that the joint is safe, functional, and capable. Every primer you complete, every pain-free rep, every successful overhead movement, every desk reset is one more piece of evidence. The nervous system updates slowly but permanently. The consistency is the treatment.</p>
+    </div>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div style="height:60px;"></div>
+
+</div><!-- end main -->
+
+</body>
+</html>
