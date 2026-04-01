@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+  <!-- iPhone Home Screen / PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Shoulder Rehab">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1c1916">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Complete Rehab Protocol v4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #faf9f6;
+  --ink: #1c1916;
+  --muted: #7c776e;
+  --border: #e4dfd6;
+  --surface: #ffffff;
+  --surface2: #f2ede6;
+  --red: #b83232;
+  --blue: #2563a8;
+  --green: #1e7a4a;
+  --orange: #c45c1a;
+  --teal: #0e7490;
+  --purple: #6d28a0;
+  --gold: #a16207;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* NAV */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  flex-shrink: 0;
+  padding: 14px 20px;
+  color: rgba(255,255,255,0.5);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-btn:hover { color: rgba(255,255,255,0.8); }
+.nav-btn.active { color: #fff; border-bottom-color: #fff; }
+
+/* PAGES */
+.page { display: none; max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+.page.active { display: block; }
+
+/* HEADER */
+.page-header {
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.page-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+h1 em { font-style: italic; color: var(--red); }
+
+.profile-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.tag.alert { border-color: #f0b8b4; color: var(--red); background: #fdecea; }
+.tag.new { border-color: #fed7aa; color: var(--orange); background: #fff7ed; }
+
+/* SECTION HEADINGS */
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 400;
+  margin: 40px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.snum {
+  width: 24px; height: 24px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 11px;
+  font-family: 'DM Sans', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 400;
+  margin: 24px 0 12px;
+}
+
+/* CHAIN */
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.chain-node {
+  flex: 1;
+  min-width: 120px;
+  padding: 12px 14px;
+  border-right: 1px solid var(--border);
+}
+
+.chain-node:last-child { border-right: none; }
+.chain-node .cl { font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 4px; }
+.chain-node .cb { font-size: 12px; font-weight: 500; line-height: 1.4; }
+.chain-node.root { background: #fdecea; }
+.chain-node.result { background: var(--surface2); }
+
+/* LAYER TABLE */
+.layer-tbl { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: 13px; }
+.layer-tbl th { background: var(--ink); color: #fff; padding: 10px 14px; text-align: left; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+.layer-tbl td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.layer-tbl tr:last-child td { border-bottom: none; }
+.layer-tbl tr:nth-child(even) td { background: var(--surface2); }
+.lnum { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--border); }
+.lname { font-weight: 600; }
+.badge { font-size: 9px; padding: 1px 6px; border-radius: 8px; margin-left: 6px; vertical-align: middle; background: #fff7ed; color: var(--orange); border: 1px solid #fed7aa; }
+
+/* EXERCISE CARDS */
+.ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ex-grid.single { grid-template-columns: 1fr; }
+
+.ex-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  border-left: 4px solid var(--border);
+  overflow: hidden;
+}
+
+.ex-card.c-red    { border-left-color: var(--red); }
+.ex-card.c-blue   { border-left-color: var(--blue); }
+.ex-card.c-green  { border-left-color: var(--green); }
+.ex-card.c-orange { border-left-color: var(--orange); }
+.ex-card.c-teal   { border-left-color: var(--teal); }
+.ex-card.c-purple { border-left-color: var(--purple); }
+.ex-card.c-gold   { border-left-color: var(--gold); }
+
+.ex-head {
+  padding: 14px 16px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ex-name { font-weight: 600; font-size: 14px; line-height: 1.3; }
+
+.etag {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.etag-red    { background: #fdecea; color: var(--red);    border: 1px solid #f0b8b4; }
+.etag-blue   { background: #dbeafe; color: var(--blue);   border: 1px solid #93c5fd; }
+.etag-green  { background: #dcfce7; color: var(--green);  border: 1px solid #86efac; }
+.etag-orange { background: #fff7ed; color: var(--orange); border: 1px solid #fed7aa; }
+.etag-teal   { background: #e0f2fe; color: var(--teal);   border: 1px solid #7dd3fc; }
+.etag-purple { background: #f3e8ff; color: var(--purple); border: 1px solid #c4b5fd; }
+.etag-gold   { background: #fef9c3; color: var(--gold);   border: 1px solid #fde047; }
+
+.ex-body { padding: 14px 16px; }
+
+.ex-row { margin-bottom: 10px; }
+.ex-row-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+.ex-row p { font-size: 13px; line-height: 1.6; }
+
+.pails-box {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-top: 8px;
+}
+
+.pails-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--green); font-weight: 700; margin-bottom: 4px; }
+.pails-box p { font-size: 12px; line-height: 1.55; }
+
+.rails-box {
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-top: 6px;
+}
+
+.rails-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); font-weight: 700; margin-bottom: 4px; }
+.rails-box p { font-size: 12px; line-height: 1.55; }
+
+.ex-sets {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--blue);
+  background: #dbeafe;
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.ex-mistake {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--red);
+  background: #fdecea;
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+
+.ex-mistake::before { content: "⚠ "; }
+
+/* WARMUP CARDS */
+.warmup-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.wm-header {
+  background: var(--ink);
+  color: #fff;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wm-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; }
+.wm-time { font-size: 11px; opacity: 0.6; }
+
+.wm-body { padding: 0; }
+
+.wm-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.wm-step:last-child { border-bottom: none; }
+
+.wm-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: var(--border);
+  line-height: 1;
+  min-width: 32px;
+  text-align: center;
+}
+
+.wm-content { flex: 1; }
+.wm-name { font-weight: 600; font-size: 13px; margin-bottom: 3px; }
+.wm-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.wm-time-detail { font-size: 11px; font-weight: 600; color: var(--red); margin-top: 4px; }
+
+.wm-step.foundation { background: var(--bg); }
+.wm-step.addition { background: #fff; }
+.wm-step.new-v4 { background: #f0fdf4; }
+
+/* WEEKLY TABLE */
+.week-tbl { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: 12px; }
+.week-tbl th { background: var(--ink); color: #fff; padding: 10px 12px; text-align: left; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+.week-tbl td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 2; }
+.week-tbl tr:last-child td { border-bottom: none; }
+.week-tbl tr:nth-child(even) td { background: var(--surface2); }
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  margin: 1px 2px 1px 0;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pr { background: #fdecea; color: var(--red); }
+.pb { background: #dbeafe; color: var(--blue); }
+.pg { background: #dcfce7; color: var(--green); }
+.po { background: #fff7ed; color: var(--orange); }
+.pt { background: #e0f2fe; color: var(--teal); }
+.pp { background: #f3e8ff; color: var(--purple); }
+.pgold { background: #fef9c3; color: var(--gold); }
+.pgray { background: var(--surface2); color: var(--muted); }
+
+/* PROG TIMELINE */
+.prog-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 1fr;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.prog-phase { background: var(--ink); color: #fff; padding: 16px; }
+.prog-phase .wk { font-size: 9px; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.1em; }
+.prog-phase .ph { font-family: 'Playfair Display', serif; font-size: 18px; margin-top: 4px; }
+.prog-col { padding: 16px; border-left: 1px solid var(--border); }
+.prog-col .cl { font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+
+/* NUTRITION CARD */
+.nutrition-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+}
+
+.nutrition-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; color: var(--gold); margin: 0 0 10px; }
+.nutrition-card p { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+
+.timing-strip {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.timing-node { flex: 1; padding: 12px 14px; border-right: 1px solid var(--border); font-size: 12px; }
+.timing-node:last-child { border-right: none; }
+.timing-node .tn-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+.timing-node .tn-val { font-weight: 600; color: var(--ink); }
+
+/* MOTOR IMAGERY */
+.imagery-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--purple);
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+
+.imagery-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; color: var(--purple); margin: 0 0 10px; }
+.imagery-card p { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+
+.imagery-steps { counter-reset: step; margin-top: 12px; }
+.imagery-step {
+  counter-increment: step;
+  padding: 10px 14px 10px 42px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.imagery-step:last-child { border-bottom: none; }
+.imagery-step::before {
+  content: counter(step);
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  width: 20px;
+  height: 20px;
+  background: var(--purple);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+/* AVOID */
+.avoid-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  align-items: flex-start;
+}
+.avoid-item:last-child { border-bottom: none; }
+.xmark { color: var(--red); font-weight: 700; font-size: 15px; flex-shrink: 0; }
+.alt-text { color: var(--green); font-size: 11px; margin-top: 2px; }
+
+/* BFR */
+.bfr-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--purple);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+}
+
+.bfr-card h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; color: var(--purple); margin: 0 0 10px; }
+.bfr-card p { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.bfr-detail { background: var(--surface2); border-radius: 6px; padding: 12px 16px; font-size: 13px; margin-top: 8px; line-height: 1.7; }
+
+/* DESK HABITS */
+.desk-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.desk-card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--teal); border-radius: 8px; padding: 16px; }
+.desk-trigger { font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal); font-weight: 700; margin-bottom: 6px; }
+.desk-card h4 { font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+.desk-card p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+/* INFO BOX */
+.info-box {
+  background: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  color: var(--teal);
+}
+
+.warn-box {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  color: var(--orange);
+}
+
+/* FOOTNOTE */
+.footnote {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 620px) {
+  .ex-grid { grid-template-columns: 1fr; }
+  .prog-row { grid-template-columns: 1fr; }
+  .desk-grid { grid-template-columns: 1fr; }
+  .timing-strip { flex-direction: column; }
+  .timing-node { border-right: none; border-bottom: 1px solid var(--border); }
+  .chain { flex-direction: column; }
+  .chain-node { border-right: none; border-bottom: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showPage('overview')">Overview</button>
+  <button class="nav-btn" onclick="showPage('library')">Exercise Library</button>
+  <button class="nav-btn" onclick="showPage('warmups')">Warm-Ups</button>
+  <button class="nav-btn" onclick="showPage('schedule')">Weekly Schedule</button>
+  <button class="nav-btn" onclick="showPage('tools')">Tools & Nutrition</button>
+  <button class="nav-btn" onclick="showPage('progression')">Progression</button>
+</nav>
+
+<!-- ===================== OVERVIEW ===================== -->
+<div id="overview" class="page active">
+  <div class="page-header">
+    <div class="page-label">Complete Rehabilitation Protocol — Version 4</div>
+    <h1>Rebuild <em>Trust.</em><br>Restore Function.</h1>
+    <div class="profile-row">
+      <span class="tag">Lifter · 4–5×/week</span>
+      <span class="tag">Bands · Dumbbells · Cables</span>
+      <span class="tag">AMI confirmed</span>
+      <span class="tag">Subtle scapular winging</span>
+      <span class="tag">More pulling than pushing ✓</span>
+      <span class="tag alert">Chronic high stress</span>
+      <span class="tag alert">Left hip/psoas dysfunction</span>
+      <span class="tag new">Full kinetic chain mapped</span>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>This is the definitive document.</strong> Every exercise includes full setup, execution, cues, PAILs/RAILs where applicable, common mistakes, and sets/reps. Nothing requires separate research.
+  </div>
+
+  <h2><span class="snum">1</span> Your Five-Layer Problem</h2>
+  <table class="layer-tbl">
+    <thead><tr><th>#</th><th>Layer</th><th>What's happening</th><th>Primary driver</th></tr></thead>
+    <tbody>
+      <tr><td><span class="lnum">1</span></td><td><span class="lname">Structural</span></td><td>Subacromial bursitis, supraspinatus + subscapularis tendinosis, subtle labral irregularity (likely not clinically significant)</td><td>Impingement mechanics over time</td></tr>
+      <tr><td><span class="lnum">2</span></td><td><span class="lname">Mechanical</span></td><td>Tight posterior capsule, tight pec minor, tight left psoas, stiff thoracic spine, subtle scapular winging</td><td>Desk posture + left hip dysfunction</td></tr>
+      <tr><td><span class="lnum">3</span></td><td><span class="lname">Neuromuscular</span></td><td>AMI, poor proprioception, scapular dyskinesis, left glute inhibited by tight psoas</td><td>Joint injury → nervous system protection</td></tr>
+      <tr><td><span class="lnum">4</span></td><td><span class="lname">Compensatory</span></td><td>Upper trap dominance suppresses lower trap + serratus anterior force couple</td><td>Overactive muscles winning the tug-of-war</td></tr>
+      <tr><td><span class="lnum">5</span></td><td><span class="lname">Autonomic <span class="badge">New</span></span></td><td>Chronic stress keeps sympathetic NS elevated → unconscious shoulder bracing, tight levator scapulae, shoulder never fully recovers between sessions</td><td>School + life stress continuously reloading layers 2–4</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="snum">2</span> The Complete Causal Chain: Hip to Shoulder</h2>
+  <div class="info-box">All findings are on the LEFT side. This is not coincidence — it is one kinetic chain dysfunction expressing itself at every level simultaneously.</div>
+  <div class="chain">
+    <div class="chain-node root">
+      <div class="cl">Root — Hip</div>
+      <div class="cb">Tight left psoas from desk sitting → snapping iliopsoas tendon → anterior pelvic tilt</div>
+    </div>
+    <div class="chain-node">
+      <div class="cl">Lumbar</div>
+      <div class="cb">Left psoas compresses + sidebends lumbar → reduces left rotation</div>
+    </div>
+    <div class="chain-node">
+      <div class="cl">Thoracic</div>
+      <div class="cb">Reduced lumbar rotation forces thoracic compensation → stiffness + kyphosis</div>
+    </div>
+    <div class="chain-node">
+      <div class="cl">Stress Layer</div>
+      <div class="cb">Chronic stress → upper trap + levator overactive → reciprocally suppresses lower trap + serratus</div>
+    </div>
+    <div class="chain-node">
+      <div class="cl">Scapula</div>
+      <div class="cb">Pec minor tight + serratus inhibited → scapula tips forward → subtle winging</div>
+    </div>
+    <div class="chain-node">
+      <div class="cl">Shoulder Joint</div>
+      <div class="cb">Subacromial space collapses → bursitis + tendinosis + impingement</div>
+    </div>
+    <div class="chain-node result">
+      <div class="cl">Result</div>
+      <div class="cb">AMI: body suppresses all left shoulder muscles → atrophy → distrust → plateau</div>
+    </div>
+  </div>
+
+  <h2><span class="snum">3</span> Key Principle: Strength at End Ranges</h2>
+  <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:20px 24px;">
+    <p style="margin-bottom:10px;">Every stretch in this protocol includes <strong>PAILs</strong> (Progressive Angular Isometric Loading) and <strong>RAILs</strong> (Regressive Angular Isometric Loading). This is not optional — it is the difference between temporary and permanent range of motion gains.</p>
+    <p style="margin-bottom:10px; color:var(--muted); font-size:13px;"><strong>PAILs:</strong> At the end of a stretch position, push INTO the stretch against immovable resistance. Start at 20% effort, build to 40% over 10–20 seconds. This builds strength at the lengthened position and signals to the nervous system that the range is safe.</p>
+    <p style="color:var(--muted); font-size:13px;"><strong>RAILs:</strong> Immediately after PAILs, contract the opposite muscle to actively pull yourself deeper into the range. This trains active control at the transition zone between your current range and the new range.</p>
+  </div>
+
+  <h2><span class="snum">4</span> Structurally Ruled Out</h2>
+  <table class="layer-tbl">
+    <thead><tr><th>Structure</th><th>Test Used</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Cervical spine (C5/C6)</td><td>Spurling's test + neurological symptom screen</td><td style="color:var(--green); font-weight:600;">✓ Ruled out</td></tr>
+      <tr><td>Biceps tendon involvement</td><td>Speed's test</td><td style="color:var(--green); font-weight:600;">✓ Ruled out</td></tr>
+      <tr><td>Suprascapular nerve compression</td><td>Cross-body stretch screen</td><td style="color:var(--green); font-weight:600;">✓ Ruled out</td></tr>
+      <tr><td>Rotator cuff tears</td><td>MRI</td><td style="color:var(--green); font-weight:600;">✓ Ruled out</td></tr>
+      <tr><td>Bone pathology / dislocation</td><td>MRI</td><td style="color:var(--green); font-weight:600;">✓ Ruled out</td></tr>
+      <tr><td>Labral tear (significant)</td><td>MRI + clinical correlation</td><td style="color:var(--green); font-weight:600;">✓ Likely not clinically relevant</td></tr>
+    </tbody>
+  </table>
+
+  <div class="warn-box" style="margin-top:20px;">
+    <strong>Clinical recommendation:</strong> The left hip has never been formally assessed. The snapping iliopsoas + front/inner location + sitting aggravation pattern warrants a physio or sports medicine evaluation. Ask specifically: <em>"Could my left hip mechanics be contributing to my left shoulder impingement?"</em> A kinetic-chain-aware clinician will know exactly what you mean.
+  </div>
+</div>
+
+<!-- ===================== EXERCISE LIBRARY ===================== -->
+<div id="library" class="page">
+  <div class="page-header">
+    <div class="page-label">Exercise Library — Complete Instructions</div>
+    <h1>Every Movement,<br><em>Fully Described.</em></h1>
+  </div>
+
+  <!-- DAILY NON-NEGOTIABLES -->
+  <h2><span class="snum">A</span> Daily Non-Negotiables</h2>
+
+  <div class="ex-grid">
+    <div class="ex-card c-red">
+      <div class="ex-head">
+        <div class="ex-name">Sleeper Stretch + PAILs/RAILs</div>
+        <span class="etag etag-red">Daily</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>Releases posterior capsule tightness — the primary mechanical driver of impingement. Without posterior capsule length, the humeral head cannot stay centered during arm elevation.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Lie on your LEFT (affected) side. Stack your hips. Bring your left arm out in front of you at shoulder height, elbow bent to 90° so your forearm points toward the ceiling.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Stretch</div>
+          <p>Use your right hand to gently press your left forearm DOWN toward the floor (internal rotation). Stop at the point of mild tension — never pain. Hold with sustained gentle pressure. Do not force.</p>
+        </div>
+        <div class="pails-box">
+          <div class="pails-label">PAILs — End Range Strengthening</div>
+          <p>After 20–30 sec passive hold, gently push your left forearm UPWARD into your right hand's resistance. Start at 20% effort. Build slowly to 40% over 15 seconds. Your hand provides immovable resistance — no movement occurs. Hold 15 sec, then relax completely for 5 sec.</p>
+        </div>
+        <div class="rails-box">
+          <div class="rails-label">RAILs — Active Range Expansion</div>
+          <p>Immediately after PAILs, actively try to press your forearm even FURTHER toward the floor using your own muscle effort — no assistance from the other hand. Hold the deepest active position for 10 sec. This actively pulls you into the new range.</p>
+        </div>
+        <div class="ex-mistake">Do not let your top hip roll backward. Keep hips stacked throughout or the stretch transfers to the wrong tissue.</div>
+        <div class="ex-sets">3 × 30 sec passive + PAILs + RAILs | Every day</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-orange">
+      <div class="ex-head">
+        <div class="ex-name">Pec Minor Corner Stretch + PAILs/RAILs</div>
+        <span class="etag etag-orange">Daily</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>Desk sitting shortens the pec minor chronically, pulling the scapula into anterior tilt and protraction — directly collapsing the subacromial space. This is the upstream root of the mechanical problem.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Stand in a doorway. Place your LEFT forearm on the door frame — upper arm at 90°, forearm vertical. Step your left foot forward slightly.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Stretch</div>
+          <p>Gently step through the doorway and rotate your chest away from the arm until you feel a stretch across the front of the chest and anterior shoulder. Keep upright posture — do not lean forward. Hold 20–30 sec. Repeat right side too — desk affects both.</p>
+        </div>
+        <div class="pails-box">
+          <div class="pails-label">PAILs</div>
+          <p>At the end range, press your forearm gently INTO the door frame — contracting the pec minor against immovable resistance while it's at maximum length. 20% effort. Build over 15 seconds. No movement. Hold 15 sec, release.</p>
+        </div>
+        <div class="rails-box">
+          <div class="rails-label">RAILs</div>
+          <p>Immediately after, actively reach your left arm forward and across your body — contracting your serratus anterior to pull the scapula into protraction and upward rotation. This directly pairs pec minor inhibition with serratus activation. Hold 10 sec.</p>
+        </div>
+        <div class="ex-mistake">Do not shrug the shoulder toward your ear during the stretch. Keep it actively depressed throughout.</div>
+        <div class="ex-sets">2 × 30 sec each side | Daily — especially after sitting</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-orange">
+      <div class="ex-head">
+        <div class="ex-name">Thoracic Extension + Active Contraction</div>
+        <span class="etag etag-orange">Daily</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>The thoracic spine is the platform your scapula sits on. Desk-driven kyphosis means the scapula starts every movement from a compromised base. Opening thoracic extension creates the foundation for all scapular and shoulder mechanics above it.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Place a foam roller or tightly rolled towel horizontally on the floor. Sit in front of it and lower your mid-back onto it — start at roughly T6–T7 (middle of the back, level with the bottom of your shoulder blades).</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Cross arms over chest or place hands behind head. Breathe in, and on exhale let your upper back extend gently over the roller. Let gravity do the work. Hold 20 seconds. Then shift the roller 1 inch upward (toward your head) and repeat. Work from mid-back to the top of the thoracic region across 5–6 positions.</p>
+        </div>
+        <div class="pails-box">
+          <div class="pails-label">Active Contraction at End Range</div>
+          <p>At each position, after the passive 20 sec hold, actively try to lift your chest away from the roller — contracting the thoracic erectors at their end range. Hold the active extension 5 sec. This builds strength in the extended position, making the mobility gain permanent rather than temporary.</p>
+        </div>
+        <div class="ex-mistake">Do not extend through the lumbar spine — brace your core slightly to keep the low back neutral. Only the thoracic spine should be moving.</div>
+        <div class="ex-sets">5–6 positions × 20 sec passive + 5 sec active | Daily</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-teal">
+      <div class="ex-head">
+        <div class="ex-name">Left Psoas Kneeling Stretch + PAILs/RAILs</div>
+        <span class="etag etag-teal">Daily — Hip Root</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>Your snapping hip + front/inner hip discomfort = tight iliopsoas confirmed. The psoas attaches to the thoracic spine at T12 — a tight left psoas pulls the entire left side of the kinetic chain into dysfunction, from lumbar through thoracic to scapula. This is the root of the whole chain.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Kneel on your LEFT knee (the affected side) on a cushioned surface. Right foot flat on floor in front, right knee at 90°. This is a standard kneeling lunge position.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Critical Setup Step</div>
+          <p>BEFORE leaning forward: tuck your pelvis posteriorly — squeeze the LEFT glute and tuck the tailbone under. This is essential. Without it you stretch the rectus femoris, not the psoas. The posterior tilt isolates the deep psoas specifically.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Stretch</div>
+          <p>Maintaining the pelvic tuck, gently shift your hips forward until you feel a deep stretch in the front of the left hip — not the thigh but the deep groin region. Keep torso upright. Hold 30 sec.</p>
+        </div>
+        <div class="pails-box">
+          <div class="pails-label">PAILs</div>
+          <p>Press your left knee gently DOWN into the floor — contracting the hip flexor (psoas) against the immovable floor while it's at maximum length. 20–30% effort, building slowly over 15 seconds. No movement. This is the most important PAILs in the protocol given the psoas-to-shoulder chain.</p>
+        </div>
+        <div class="rails-box">
+          <div class="rails-label">RAILs</div>
+          <p>Immediately after, squeeze the left glute even harder and actively try to extend the left hip further — driving the hips forward and down into the stretch using your own muscle effort. Hold 10 sec. This directly activates the glute that's been reciprocally inhibited by the tight psoas.</p>
+        </div>
+        <div class="ex-mistake">If the low back arches during the stretch, you've lost the pelvic tuck. Reset and use less forward lean. Arching the back moves the stretch from the psoas to the lumbar spine.</div>
+        <div class="ex-sets">2 × 30 sec passive + PAILs + RAILs each side | Daily</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRESS & AUTONOMIC -->
+  <h2><span class="snum">B</span> Stress & Autonomic Layer</h2>
+
+  <div class="ex-grid">
+    <div class="ex-card c-teal">
+      <div class="ex-head">
+        <div class="ex-name">Diaphragmatic Breathing Reset</div>
+        <span class="etag etag-teal">Layer 5</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>Chronic stress keeps the sympathetic nervous system semi-activated, maintaining upper trap and levator scapulae in constant low-level contraction. Diaphragmatic breathing acutely activates the parasympathetic system and directly reduces upper trap resting tone — changing the neurological starting point of your session.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Sit or stand. Place one hand on your belly, one on your chest. Inhale slowly through your nose for 4 counts — feel the belly hand rise FIRST, then the chest. The chest hand should barely move. Exhale through pursed lips for 6 counts — belly falls, shoulders remain completely still and dropped. The longer exhale is what activates the parasympathetic system.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Key cue</div>
+          <p>At the start of each exhale, consciously let the shoulders drop completely — as if something released the tension holding them up. This pairs the breath with a physical relaxation of the upper trap.</p>
+        </div>
+        <div class="ex-sets">5 slow breaths | Before primer · After sitting · When you catch a shrug</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-teal">
+      <div class="ex-head">
+        <div class="ex-name">Upper Trap Self-Release</div>
+        <span class="etag etag-teal">Pre-Session</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>An overactive upper trap will neurologically dominate every scapular movement during your session. This is not a massage — it's neurological downregulation of an overactive muscle before training.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Reach across with your right hand and find the ridge of the upper trapezius on the left side — the muscle running from your neck to your shoulder. Using fingers or knuckles, apply sustained firm pressure on any tender or ropy spots. Hold each point 20–30 seconds until you feel it soften or release. Work from the base of the neck out toward the shoulder.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Finish</div>
+          <p>After the release, roll both shoulders back and down deliberately. Then take one diaphragmatic breath with a conscious shoulder drop. Notice the difference in resting position versus before.</p>
+        </div>
+        <div class="ex-sets">2–3 minutes | Before every training session</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-teal">
+      <div class="ex-head">
+        <div class="ex-name">Levator Scapulae Stretch + PAILs</div>
+        <span class="etag etag-teal">Post-Workout</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>The levator scapulae causes post-workout tightness you've been experiencing and also causes downward rotation of the scapula during arm elevation — working against every overhead and pressing movement. This stretch is different from general neck stretching and specifically targets this muscle.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Sit on your LEFT hand — palm down, sitting on it — to anchor the left shoulder down. This prevents the shoulder from elevating during the stretch, which is essential for isolating the levator.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Stretch</div>
+          <p>With the shoulder anchored, tilt your head forward and diagonally toward your RIGHT knee — not straight forward, but at a 45° diagonal. You should feel the stretch from the base of your skull down to the left shoulder blade. Hold 20–30 sec.</p>
+        </div>
+        <div class="pails-box">
+          <div class="pails-label">PAILs</div>
+          <p>Gently push your head diagonally back toward the starting position — as if you're trying to look back up at the ceiling left — against your right hand's gentle resistance. 20% effort for 15 seconds. Then relax and try to actively tilt deeper into the stretch.</p>
+        </div>
+        <div class="ex-mistake">If you sit on a hard surface and can't feel the stretch, try sitting on the edge of a chair and gripping underneath the seat instead of sitting on your hand.</div>
+        <div class="ex-sets">2 × 30 sec each side | After every workout + after long desk sessions</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-teal">
+      <div class="ex-head">
+        <div class="ex-name">Shoulder Drop / Shrug Interrupt</div>
+        <span class="etag etag-teal">All Day Habit</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>The unconscious shrug is a conditioned sympathetic stress response. Each time you interrupt it consciously and pair it with a breath, you are neuroplastically retraining the resting position of your shoulder girdle. Done consistently over weeks, the default shoulder position lowers.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Every time you catch your shoulders elevated: exhale fully → let shoulders drop completely, as if the strings holding them up were cut → take one diaphragmatic breath before returning to your task. Set a phone timer for every 90 minutes during study sessions as a forced check-in.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Goal</div>
+          <p>Over 4–6 weeks, the resting shoulder position should visibly lower and you should catch shrugs less frequently — because the default is changing, not just the correction.</p>
+        </div>
+        <div class="ex-sets">Throughout the day | Every time you notice a shrug</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CORE REHAB -->
+  <h2><span class="snum">C</span> Core Shoulder Rehab</h2>
+
+  <div class="ex-grid">
+    <div class="ex-card c-red">
+      <div class="ex-head">
+        <div class="ex-name">Side-Lying External Rotation</div>
+        <span class="etag etag-red">Most Critical</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>The infraspinatus and teres minor depress and externally rotate the humeral head — creating the subacromial space needed to eliminate impingement. This is the single most important exercise in the protocol.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Lie on your RIGHT (unaffected) side. Hips stacked. Left arm on top, elbow bent to exactly 90°, upper arm resting on your side. Hold a 2–5 lb dumbbell. Place a small folded towel between your elbow and ribcage to keep the upper arm neutral.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Keeping the elbow fixed against your side, rotate the forearm upward toward the ceiling. Stop when the forearm is roughly vertical — do not go further. Lower with full control over 3 seconds. The motion should be pure rotation at the shoulder — nothing else moves.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">End-Range Isometric Add-On</div>
+          <p>At the top position (forearm vertical), hold for 5 seconds pressing slightly against an imaginary resistance. This end-range isometric reduces the AMI threat assessment of external rotation specifically.</p>
+        </div>
+        <div class="ex-mistake">Do not let the elbow drift away from your side. If it does, the deltoid takes over. The towel prevents this.</div>
+        <div class="ex-sets">3 × 15 reps + 5 sec hold on final rep | 3×/week | End of session</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-red">
+      <div class="ex-head">
+        <div class="ex-name">Cable Internal Rotation</div>
+        <span class="etag etag-red">Subscapularis</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>Your MRI shows subscapularis tendinosis. This exercise directly loads and remodels that tendon through mechanical tension — the proven mechanism for tendon healing.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Stand sideways to the cable machine, left side facing the cable. Set the cable at elbow height. Grasp the handle with your left hand. Bend the elbow to 90°. Tuck the elbow firmly against your side — use a small folded towel between elbow and ribcage if needed.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Keeping the elbow pinned, rotate the forearm inward across your body. Stop when the forearm is pointing straight ahead. Return slowly over 3 seconds. Only the shoulder rotates — the elbow does not move away from your side.</p>
+        </div>
+        <div class="ex-mistake">The most common error is letting the elbow drift forward as the arm crosses the body. This reduces subscapularis load and transfers it to the pec. Keep the elbow anchored throughout.</div>
+        <div class="ex-sets">3 × 15 | 2×/week | Controlled 3-sec lowering</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-red">
+      <div class="ex-head">
+        <div class="ex-name">Face Pulls</div>
+        <span class="etag etag-red">Scapular</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>Strengthens rear deltoid, external rotators, and scapular retractors simultaneously. Repositions the scapula so the subacromial space opens during pressing, and directly counteracts the forward shoulder posture from desk sitting.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Set cable or band at face height or slightly above. Use a rope attachment or loop a band through itself. Stand back far enough that there's constant tension throughout.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Pull the rope toward your face — elbows must be HIGH (at least shoulder height) and traveling WIDE (out to the sides, not down). At the finish, hands should be beside your ears or temples with elbows flared out. Squeeze the shoulder blades together at the endpoint. Return slowly over 2 seconds. Think: pull the rope apart as you pull it toward you.</p>
+        </div>
+        <div class="ex-mistake">Elbows dropping below shoulder height completely changes the muscle recruitment. If your elbows are dropping, reduce the weight.</div>
+        <div class="ex-sets">3 × 15–20 | 3×/week</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-red">
+      <div class="ex-head">
+        <div class="ex-name">Prone Y Raise</div>
+        <span class="etag etag-red">Lower Trap</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>Lower trapezius is the most consistently underactivated muscle in impingement sufferers. It's your primary scapular depressor and upward rotator, and it's being suppressed by the dominant upper trap. This exercise directly trains the correct side of the force couple.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Lie face down on a bench or the floor. Arms extended overhead in a Y position — roughly 45° from midline. Thumbs pointing toward the ceiling.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Before lifting, actively squeeze your shoulder blades DOWN and together — not just together. The downward component is lower trap. Think: pull the shoulder blades toward your back pockets. Then lift the arms a few inches off the surface. Hold the peak contraction 2 seconds. Lower with control.</p>
+        </div>
+        <div class="ex-mistake">Do not lead with the arms. The scapula must move before the arms. If you feel this in your upper traps instead of mid-back, you're leading with the arms, not the blades.</div>
+        <div class="ex-sets">3 × 12 | 2×/week | Bodyweight or very light (2–3 lbs)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERRATUS + MECHANICAL -->
+  <h2><span class="snum">D</span> Serratus & Mechanical Corrections</h2>
+
+  <div class="ex-grid">
+    <div class="ex-card c-orange">
+      <div class="ex-head">
+        <div class="ex-name">Serratus Wall Slide Plus</div>
+        <span class="etag etag-orange">Winging Fix</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>Your subtle winging confirms the serratus anterior is not anchoring the scapula against your ribcage. The serratus is the primary muscle for scapular upward rotation during arm elevation — without it, every press and overhead movement impinges.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Stand facing a wall, forearms resting on the wall, elbows at shoulder height.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Slide your arms up the wall into a Y position. At the top position, add the "plus" — push your upper back away from the wall, protracting the scapula maximally. You should feel the muscle under your left armpit engage — that is the serratus firing. Hold the protracted position for 2 seconds, then return.</p>
+        </div>
+        <div class="ex-mistake">The "plus" at the top is the entire exercise. Without it you're just doing shoulder flexion. Many people do this incorrectly by just lifting the arms — focus on the upper back rounding away from the wall at the top.</div>
+        <div class="ex-sets">3 × 10 | 3×/week | Slow and deliberate</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-orange">
+      <div class="ex-head">
+        <div class="ex-name">Serratus Wall Push-Up Plus</div>
+        <span class="etag etag-orange">Closed Chain</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>Closed-chain serratus loading (your body weight going through the shoulder) provides much stronger proprioceptive feedback than open-chain work. The body weight creates a direct loading cue for the serratus to anchor the scapula.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Hands on the wall at shoulder width and height. Body in a straight plank line.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Perform a wall push-up. As you reach the top of the push-up, keep pressing — round your upper back away from the wall, protracting the scapulae to the maximum. Hold the protracted top for 2 seconds. This "plus" at the top is the key moment. Lower with control.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Progression</div>
+          <p>Weeks 1–4: wall. Weeks 5–8: hands on a low surface (step or couch). Weeks 9+: floor push-up plus.</p>
+        </div>
+        <div class="ex-sets">3 × 10–12 | 3×/week</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-blue">
+      <div class="ex-head">
+        <div class="ex-name">Wall Slides</div>
+        <span class="etag etag-blue">Primer</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>Grooves scapular upward rotation — the fundamental movement pattern that keeps the subacromial space open during pressing. Used in the pre-session primer to signal "overhead is safe" before load.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Stand with your back against a wall. Press your entire back, shoulders, and head gently into the wall. Arms in a W position — elbows at shoulder height, forearms touching the wall.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Keeping forearms in contact with the wall throughout, slowly slide arms upward into a Y position overhead. The challenge is maintaining contact — if the forearms lose contact with the wall, the scapula is not rotating correctly. Slide back down to the W position. If this is impossible, your posterior capsule or thoracic mobility needs more work first — do smaller range.</p>
+        </div>
+        <div class="ex-mistake">Do not let the lower back arch away from the wall as the arms go up. If this happens, reduce the range of motion until thoracic mobility improves.</div>
+        <div class="ex-sets">2 × 10 | Used in primer</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-orange">
+      <div class="ex-head">
+        <div class="ex-name">90/90 Hip Flexor Stretch</div>
+        <span class="etag etag-orange">Hip Chain</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>A supine alternative to the kneeling psoas stretch. Easier to do at a desk between study sessions. Specifically targets the hip flexors in the position where they're most restricted after prolonged sitting.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Lie on your back on the floor. Right knee bent, right foot flat. Left leg extended completely flat on the floor.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>The stretch is simply lying there with the left leg flat. If the left knee bends or the left leg lifts off the floor, that gap IS the tightness — the psoas is pulling it up. Gently try to press the left leg down toward the floor. Hold 30 sec. Add the PAILs from the kneeling version: gently press the left leg into the floor (contracting the hip flexor) then actively drive it down further.</p>
+        </div>
+        <div class="ex-sets">2 × 30 sec + PAILs | Between desk sessions</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEUROMUSCULAR TRUST -->
+  <h2><span class="snum">E</span> Neuromuscular Trust & Proprioception</h2>
+
+  <div class="ex-grid">
+    <div class="ex-card c-blue">
+      <div class="ex-head">
+        <div class="ex-name">Joint Position Sense Drills</div>
+        <span class="etag etag-blue">Proprioception</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>AMI degrades the brain-shoulder positional map. The joint's mechanoreceptors send unreliable signals after months of inflammation and guarding. These drills directly rebuild the cortical map — the most direct non-clinical intervention available.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Stand in front of a mirror. Close your eyes. Raise your left arm to what feels like 90° abduction (straight out to the side). Hold 5 seconds. Open eyes and check: does it match 90°? Does it match your right side at the same angle? Repeat at 45° and at 120°. The goal is accuracy, not the stretch itself.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Progression</div>
+          <p>As accuracy improves, add small movements — eyes closed, move the arm to 90°, then to 120°, then back to 90°, then open eyes. Tracking multiple positions without visual feedback is the advanced version.</p>
+        </div>
+        <div class="ex-sets">2 min | Daily — especially before training</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-blue">
+      <div class="ex-head">
+        <div class="ex-name">Wall Clock with Band</div>
+        <span class="etag etag-blue">Proprioception</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>The constant micro-corrections required to resist the band's pull in different directions rebuild active proprioception — the joint's ability to sense and respond to position changes in real time. This is what gives the joint the "confident" feeling you've been missing.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Anchor a light resistance band to a wall at shoulder height. Stand sideways to the anchor. Hold the end of the band with your left arm extended at shoulder height.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>While maintaining your arm position against the band's pull, slowly move to each "clock position" — 12 o'clock (straight up), 3 o'clock (straight out), 6 o'clock (down), 9 o'clock (across body). At each position hold 3 seconds, feeling the shoulder stabilizers work against the band. Move slowly and deliberately between positions.</p>
+        </div>
+        <div class="ex-mistake">Use a very light band. The goal is sensory feedback and stabilizer activation — not a resistance exercise. If you feel fatigue after a few positions, the band is too heavy.</div>
+        <div class="ex-sets">2 × 8 positions | 3×/week</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-blue">
+      <div class="ex-head">
+        <div class="ex-name">Rhythmic Stabilization</div>
+        <span class="etag etag-blue">Perturbation</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>The shoulder's "catch" reflex — the automatic muscle response that protects the joint from unexpected forces — has been suppressed by AMI. Conscious control is insufficient under load. This drill rebuilds the automatic reactive response.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution — Solo Version</div>
+          <p>Hold your left arm at 90° in front or to the side with a light dumbbell (2–3 lbs). Loop a band around the wrist connected to a fixed point. Push and pull the band slightly in random, unpredictable directions while trying to hold the arm position perfectly still. Vary the direction every few seconds.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution — Partner Version</div>
+          <p>Partner applies light unpredictable pushes in different directions to the forearm/wrist. Your job: hold position. Partner should vary direction and timing randomly so you cannot anticipate.</p>
+        </div>
+        <div class="ex-sets">2 × 30 sec | 2×/week</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-blue">
+      <div class="ex-head">
+        <div class="ex-name">Landmine Press</div>
+        <span class="etag etag-blue">Graded Loading</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>The natural arc of the landmine (traveling in a fixed curve) is mechanically safer for the shoulder than a free barbell press. Each successful pain-free rep is neurological evidence that pressing is safe — directly reducing AMI and kinesiophobia over time.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Wedge a barbell into a corner or use a landmine attachment. Stand facing the bar end. Grip the bar end with your left hand at shoulder height. Stagger your stance for stability.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Press the bar up and forward along its natural arc until the arm is nearly fully extended overhead. Keep the shoulder blade set down and back at the start of the press. Lower with full control. The movement should feel smooth and pain-free at all points. If any part of the arc creates pain, reduce load or range.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Progression Path</div>
+          <p>Landmine press → Dumbbell overhead press → Barbell overhead press. Move forward only when the current step is fully pain-free at moderate load.</p>
+        </div>
+        <div class="ex-sets">3 × 10–12 | 1–2×/week | Add load every 2 weeks</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-blue">
+      <div class="ex-head">
+        <div class="ex-name">End-Range Isometrics — Three Positions</div>
+        <span class="etag etag-blue">AMI Reduction</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>AMI restricts ranges the nervous system considers threatening. Producing force isometrically at those specific ranges provides direct evidence of safety — the most targeted AMI intervention available without clinical equipment.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Position 1 — ER at 90° Abduction</div>
+          <p>Raise left arm to 90° abduction, rotate to full external rotation. Press the back of your wrist gently into a wall or doorframe — holding the external rotation against resistance. 5–8 sec hold. This is the range most restricted by impingement.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Position 2 — Horizontal Extension</div>
+          <p>Stand in the bottom of a press position — arm extended to the side at 90°. Press your palm gently backward into a wall. Hold 5–8 sec. This is the position where impingement typically begins on bench press.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Position 3 — Overhead Reach</div>
+          <p>Reach left arm fully overhead. Press palm upward into the ceiling or a door frame. Hold 5–8 sec. This directly addresses the overhead restriction.</p>
+        </div>
+        <div class="ex-sets">3 positions × 5–8 sec | Used in primer before push days</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KINETIC CHAIN -->
+  <h2><span class="snum">F</span> Kinetic Chain — Hip & Core</h2>
+
+  <div class="ex-grid">
+    <div class="ex-card c-green">
+      <div class="ex-head">
+        <div class="ex-name">Dead Bug</div>
+        <span class="etag etag-green">Core Foundation</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>Trains anti-extension core stability — keeping the ribcage down and thoracic spine neutral during pressing. Without this, every press rep allows the ribcage to flare upward, undoing the thoracic mobility work and re-collapsing the subacromial space mid-set. Zero shoulder load.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Lie on your back. Arms pointed straight up toward the ceiling, fingers pointing up. Knees bent at 90°, shins parallel to the floor (tabletop position). Press your lower back firmly into the floor — there should be no gap between your lumbar spine and the floor. Maintain this throughout.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Simultaneously lower your LEFT arm overhead toward the floor and extend your RIGHT leg toward the floor. Move slowly — 4 seconds down. Stop before the lower back lifts off the floor. Return to start over 2 seconds. Alternate sides. The lower back must stay flat — if it lifts, you've gone beyond your current capacity. Reduce the range.</p>
+        </div>
+        <div class="ex-mistake">The most common error is holding your breath and bracing rigidly. Breathe normally throughout — exhale as you lower the limbs. Breathing while maintaining lower back contact is the actual skill being trained.</div>
+        <div class="ex-sets">3 × 8–10 each side | 2–3×/week | Slow and controlled</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-green">
+      <div class="ex-head">
+        <div class="ex-name">Side-Lying Hip Abduction</div>
+        <span class="etag etag-green">Glute Med</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Why</div>
+          <p>Your left glute medius is almost certainly inhibited by the tight left psoas (reciprocal inhibition). Weak left hip abductors cause lateral pelvic shift during pressing and squatting, altering the entire left-side kinetic chain. You can add this immediately after side-lying ER — same position, no setup change.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Setup</div>
+          <p>Lie on your RIGHT side (same position as side-lying ER). Body in a straight line. Left leg on top, slightly behind the right leg.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Execution</div>
+          <p>Keeping the left leg straight and the foot flexed (toes pointing forward, not toward the ceiling), lift the leg upward to about 40–45°. The movement is pure abduction — do not let the hip rotate so the foot points up (that's hip flexion, not abduction). Hold the top for 2 seconds. Lower with control over 3 seconds.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Progression</div>
+          <p>Weeks 1–4: bodyweight. Weeks 5–8: light resistance band just above the knees. Weeks 9+: ankle weight 2–5 lbs.</p>
+        </div>
+        <div class="ex-mistake">Do not let the hip roll backward to gain height. This is compensation from TFL/hip flexor. Keep hips stacked and the movement strictly to the side.</div>
+        <div class="ex-sets">2 × 15 | 3×/week | Add directly after side-lying ER</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== WARM-UPS ===================== -->
+<div id="warmups" class="page">
+  <div class="page-header">
+    <div class="page-label">Complete Warm-Up Protocols</div>
+    <h1>The Right Start<br><em>For Every Day.</em></h1>
+  </div>
+
+  <div class="info-box">
+    All warm-ups share a <strong>Foundation Sequence</strong> (5 min). Each day type adds specific steps on top. This minimizes total time while ensuring every session begins with the nervous system primed correctly.
+  </div>
+
+  <!-- FOUNDATION -->
+  <div class="warmup-card">
+    <div class="wm-header">
+      <div class="wm-title">Foundation Sequence — All Days</div>
+      <div class="wm-time">~5 minutes · Do this before every session</div>
+    </div>
+    <div class="wm-body">
+      <div class="wm-step foundation">
+        <div class="wm-num">1</div>
+        <div class="wm-content">
+          <div class="wm-name">Upper Trap Self-Release</div>
+          <div class="wm-detail">Fingers or knuckles on the upper trap ridge. Find tender spots, hold 20–30 sec each until they soften. Work neck-to-shoulder. Finish with a deliberate shoulder drop.</div>
+          <div class="wm-time-detail">2 minutes</div>
+        </div>
+      </div>
+      <div class="wm-step foundation">
+        <div class="wm-num">2</div>
+        <div class="wm-content">
+          <div class="wm-name">Diaphragmatic Breathing Reset</div>
+          <div class="wm-detail">5 slow breaths — 4-count inhale (belly first), 6-count exhale. On each exhale, consciously drop shoulders completely. This shifts from sympathetic to parasympathetic and sets the neurological tone for the session.</div>
+          <div class="wm-time-detail">60 seconds</div>
+        </div>
+      </div>
+      <div class="wm-step foundation">
+        <div class="wm-num">3</div>
+        <div class="wm-content">
+          <div class="wm-name">Thoracic Extension on Roller</div>
+          <div class="wm-detail">3 positions (T5, T6, T7) × 20 sec passive extension + 5 sec active lift. Opens the scapular platform before any loading begins.</div>
+          <div class="wm-time-detail">2 minutes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PUSH DAY -->
+  <div class="warmup-card">
+    <div class="wm-header">
+      <div class="wm-title">Push Day Primer — Chest / Shoulder / Triceps</div>
+      <div class="wm-time">Foundation (5 min) + additions below (~12 min total)</div>
+    </div>
+    <div class="wm-body">
+      <div class="wm-step foundation">
+        <div class="wm-num">—</div>
+        <div class="wm-content">
+          <div class="wm-name">Complete Foundation Sequence first</div>
+          <div class="wm-detail">Upper trap release → Breathing reset → Thoracic roller</div>
+          <div class="wm-time-detail">5 minutes</div>
+        </div>
+      </div>
+      <div class="wm-step new-v4">
+        <div class="wm-num">4</div>
+        <div class="wm-content">
+          <div class="wm-name">Motor Imagery — 5 Minutes</div>
+          <div class="wm-detail">Sit quietly, eyes closed. Visualize the pressing movements of today's session — from the inside, not as an observer. Feel the scapula setting back and down, the rotator cuff centering the humeral head, the shoulder moving confidently through the full range without restriction. Make it kinesthetically real. This is a neuromuscular intervention, not motivation — it partially bypasses AMI's spinal inhibition by activating the motor cortex directly.</div>
+          <div class="wm-time-detail">5 minutes — do not skip</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">5</div>
+        <div class="wm-content">
+          <div class="wm-name">Levator Scapulae Stretch + PAILs</div>
+          <div class="wm-detail">Sit on left hand, tilt head diagonally toward right knee. 30 sec passive. PAILs: push head back against right hand resistance, 15 sec. Active deepen 10 sec. Repeat right side. Releases the muscle actively pulling the scapula into downward rotation before any pressing load arrives.</div>
+          <div class="wm-time-detail">90 seconds each side</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">6</div>
+        <div class="wm-content">
+          <div class="wm-name">Sleeper Stretch + PAILs/RAILs</div>
+          <div class="wm-detail">Left side down, elbow 90°. 30 sec passive. PAILs: push forearm upward into right hand 15 sec. RAILs: actively press forearm toward floor 10 sec. This is mandatory before pressing — opens the posterior capsule that closes during sleep and sitting.</div>
+          <div class="wm-time-detail">2 × 30 sec cycles</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">7</div>
+        <div class="wm-content">
+          <div class="wm-name">Pec Minor Corner Stretch + PAILs/RAILs</div>
+          <div class="wm-detail">Doorway stretch at 90°, posterior tilt. 30 sec. PAILs: press forearm into frame 15 sec. RAILs: reach arm forward/across 10 sec. Opens the upstream cause before the shoulder is loaded.</div>
+          <div class="wm-time-detail">30 sec each side</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">8</div>
+        <div class="wm-content">
+          <div class="wm-name">Band External Rotation — Neural Activation</div>
+          <div class="wm-detail">Light band, elbow 90° tucked to side. 2 × 15 reps on the left. Slow, deliberate. This is NOT a workout set — it is a neural activation signal. You are waking up the infraspinatus and teres minor so they're ready to depress and center the humeral head during pressing.</div>
+          <div class="wm-time-detail">2 × 15 reps</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">9</div>
+        <div class="wm-content">
+          <div class="wm-name">Serratus Wall Slide Plus</div>
+          <div class="wm-detail">Forearms on wall, slide up into Y, add protraction at top. 1 × 10 reps. Anchors the scapula to the ribcage before pressing loads arrive. Directly addresses the winging.</div>
+          <div class="wm-time-detail">1 × 10 reps</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">10</div>
+        <div class="wm-content">
+          <div class="wm-name">End-Range Isometrics — 3 Positions</div>
+          <div class="wm-detail">ER at 90° abduction against wall (5 sec) → Horizontal extension against wall (5 sec) → Overhead reach against ceiling or frame (5 sec). Each position is a direct AMI reduction signal — you are demonstrating to the nervous system that these ranges are safe before asking for force through them.</div>
+          <div class="wm-time-detail">3 positions × 5–8 sec</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">11</div>
+        <div class="wm-content">
+          <div class="wm-name">Eyes-Closed Joint Position Match</div>
+          <div class="wm-detail">Eyes closed, raise left arm to 90°, hold 5 sec, open and check. Repeat at 45° and 120°. Calibrates proprioception — the joint's GPS — before loading. 60 seconds total.</div>
+          <div class="wm-time-detail">60 seconds</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">12</div>
+        <div class="wm-content">
+          <div class="wm-name">Pattern Rehearsal — Landmine or Band Press</div>
+          <div class="wm-detail">1 × 15 reps at near-zero load through your session's primary pressing pattern. This is the final "permission slip" — one successful pain-free press before the working sets. The nervous system references the most recent successful movement when it decides how much neural drive to allow.</div>
+          <div class="wm-time-detail">1 × 15 reps | Very light</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PULL DAY -->
+  <div class="warmup-card">
+    <div class="wm-header">
+      <div class="wm-title">Pull Day Warm-Up — Back / Biceps</div>
+      <div class="wm-time">Foundation (5 min) + additions below (~8 min total)</div>
+    </div>
+    <div class="wm-body">
+      <div class="wm-step foundation">
+        <div class="wm-num">—</div>
+        <div class="wm-content">
+          <div class="wm-name">Complete Foundation Sequence first</div>
+          <div class="wm-detail">Upper trap release → Breathing reset → Thoracic roller</div>
+          <div class="wm-time-detail">5 minutes</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">4</div>
+        <div class="wm-content">
+          <div class="wm-name">Sleeper Stretch (lighter version)</div>
+          <div class="wm-detail">1 × 30 sec passive hold + PAILs only. No RAILs needed before pulling. Pull days load the posterior shoulder — posterior capsule should be open before loading it.</div>
+          <div class="wm-time-detail">30 sec + 15 sec PAILs</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">5</div>
+        <div class="wm-content">
+          <div class="wm-name">Band External Rotation — Activation</div>
+          <div class="wm-detail">Light band, 1 × 15 on the left. Activates the posterior rotator cuff before it's loaded during rowing and pulling movements. The rotator cuff stabilizes the shoulder even on pull days.</div>
+          <div class="wm-time-detail">1 × 15 reps</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">6</div>
+        <div class="wm-content">
+          <div class="wm-name">Scapular Retraction — Activation Sets</div>
+          <div class="wm-detail">Sit or stand, hands on thighs. Squeeze shoulder blades together and DOWN toward back pockets. Hold 3 sec, release. 10 reps. This activates lower and mid trap before pulling movements begin — primes the muscles that control scapular movement during rows and pulldowns.</div>
+          <div class="wm-time-detail">2 × 10 reps</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">7</div>
+        <div class="wm-content">
+          <div class="wm-name">Face Pull — Primer Set</div>
+          <div class="wm-detail">Very light weight, 1 × 15 reps. Elbows high and wide. This grooves the scapular retraction pattern and activates the rear deltoid before heavier pulling begins. Think of it as reminding the scapula how to move correctly before load arrives.</div>
+          <div class="wm-time-detail">1 × 15 reps | Very light</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEG DAY -->
+  <div class="warmup-card">
+    <div class="wm-header">
+      <div class="wm-title">Leg Day Warm-Up — Quads / Hamstrings / Glutes</div>
+      <div class="wm-time">Foundation (5 min) + additions below (~10 min total)</div>
+    </div>
+    <div class="wm-body">
+      <div class="wm-step foundation">
+        <div class="wm-num">—</div>
+        <div class="wm-content">
+          <div class="wm-name">Complete Foundation Sequence first</div>
+          <div class="wm-detail">Upper trap release → Breathing reset → Thoracic roller. The thoracic work is especially important on leg days — squats require thoracic extension to maintain an upright torso.</div>
+          <div class="wm-time-detail">5 minutes</div>
+        </div>
+      </div>
+      <div class="wm-step new-v4">
+        <div class="wm-num">4</div>
+        <div class="wm-content">
+          <div class="wm-name">Kneeling Psoas Stretch + PAILs/RAILs — Left Side</div>
+          <div class="wm-detail">Left knee down. Posterior pelvic tilt first — squeeze left glute, tuck tailbone. Then shift hips forward until deep stretch in front of left hip. 30 sec. PAILs: press left knee into floor 15 sec. RAILs: drive hips forward actively 10 sec. This is the root of the left-side chain — opening it before leg training directly improves squat mechanics and left hip function.</div>
+          <div class="wm-time-detail">Full cycle on left + 30 sec right</div>
+        </div>
+      </div>
+      <div class="wm-step new-v4">
+        <div class="wm-num">5</div>
+        <div class="wm-content">
+          <div class="wm-name">Glute Activation — Side-Lying Hip Abduction</div>
+          <div class="wm-detail">Right side down, left leg on top. Lift left leg to 40° — foot flexed, toes forward. Hold top 2 sec, lower 3 sec. 2 × 10 reps. The tight left psoas has been neurologically suppressing the left glute. These activation reps restore glute drive before squatting or deadlifting, which protects both the left hip and the entire left kinetic chain.</div>
+          <div class="wm-time-detail">2 × 10 reps</div>
+        </div>
+      </div>
+      <div class="wm-step new-v4">
+        <div class="wm-num">6</div>
+        <div class="wm-content">
+          <div class="wm-name">Dead Bug — Movement Prep</div>
+          <div class="wm-detail">Back flat on floor, arms up, knees at 90°. 1 × 8 slow reps each side. Lower back stays anchored throughout. This activates deep core stability before loading — a braced, stable spine under squat and deadlift load protects the lumbar-thoracic junction and reduces the compensatory demands placed on the shoulder during bar-on-back movements.</div>
+          <div class="wm-time-detail">1 × 8 each side</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">7</div>
+        <div class="wm-content">
+          <div class="wm-name">Hip 90/90 Rotation</div>
+          <div class="wm-detail">Sit on the floor, both knees bent at 90° in front. Rotate both legs to the left (both knees fall left), hold 10 sec. Rotate to the right, hold 10 sec. 3 rounds each direction. Opens hip internal and external rotation — directly reduces the mechanical restriction driving the snapping hip phenomenon.</div>
+          <div class="wm-time-detail">3 rounds each direction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REST DAY -->
+  <div class="warmup-card">
+    <div class="wm-header">
+      <div class="wm-title">Rest Day Maintenance — No Gym</div>
+      <div class="wm-time">~12 minutes · Morning or after a desk session</div>
+    </div>
+    <div class="wm-body">
+      <div class="wm-step addition">
+        <div class="wm-num">1</div>
+        <div class="wm-content">
+          <div class="wm-name">Diaphragmatic Breathing Reset</div>
+          <div class="wm-detail">5 slow breaths with shoulder drop. Sets the autonomic baseline for the day.</div>
+          <div class="wm-time-detail">60 seconds</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">2</div>
+        <div class="wm-content">
+          <div class="wm-name">Thoracic Roller</div>
+          <div class="wm-detail">5 positions × 20 sec passive + 5 sec active lift. Counters the previous night and morning's postural load from sleeping and sitting.</div>
+          <div class="wm-time-detail">3 minutes</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">3</div>
+        <div class="wm-content">
+          <div class="wm-name">Sleeper Stretch + PAILs/RAILs</div>
+          <div class="wm-detail">Full sequence — 3 × 30 sec passive + PAILs + RAILs. The posterior capsule tightens during sleep. Daily stretching on rest days maintains the progress made in gym sessions.</div>
+          <div class="wm-time-detail">3 minutes</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">4</div>
+        <div class="wm-content">
+          <div class="wm-name">Pec Minor Stretch + PAILs/RAILs</div>
+          <div class="wm-detail">Both sides. Full sequence. Rest days often involve more desk time — this directly counteracts the pec minor shortening from the day.</div>
+          <div class="wm-time-detail">2 minutes</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">5</div>
+        <div class="wm-content">
+          <div class="wm-name">Left Psoas Stretch + PAILs/RAILs</div>
+          <div class="wm-detail">Full kneeling sequence on left side. Rest days often mean more sitting — the psoas shortens and the hip chain tightens. Daily maintenance here protects all the progress made through the week.</div>
+          <div class="wm-time-detail">2 minutes</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">6</div>
+        <div class="wm-content">
+          <div class="wm-name">Levator Stretch + PAILs</div>
+          <div class="wm-detail">Both sides. Especially on high-stress days — the levator is one of the first muscles to re-tighten under chronic stress.</div>
+          <div class="wm-time-detail">90 seconds</div>
+        </div>
+      </div>
+      <div class="wm-step addition">
+        <div class="wm-num">7</div>
+        <div class="wm-content">
+          <div class="wm-name">Joint Position Sense Drill</div>
+          <div class="wm-detail">2 minutes of eyes-closed position matching at various angles. This is painless proprioceptive maintenance that keeps the cortical map from degrading between gym sessions.</div>
+          <div class="wm-time-detail">2 minutes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== WEEKLY SCHEDULE ===================== -->
+<div id="schedule" class="page">
+  <div class="page-header">
+    <div class="page-label">Weekly Training Schedule</div>
+    <h1>Every Day,<br><em>Accounted For.</em></h1>
+  </div>
+
+  <div class="info-box">Rehab work goes at the END of gym sessions unless it's part of the warm-up/primer. The warm-up primes — the post-session work reinforces. Desk habits happen throughout the day regardless of training.</div>
+
+  <table class="week-tbl">
+    <thead>
+      <tr><th>Day</th><th>Session</th><th>Before Training</th><th>During / End of Session</th><th>All Day (Desk Habits)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Monday</strong></td>
+        <td>Gym — Pull or General</td>
+        <td><span class="pill pt">Foundation warm-up</span><br><span class="pill pb">Pull Day additions</span></td>
+        <td>
+          <span class="pill pr">Face Pulls 3×15</span>
+          <span class="pill pr">Side-lying ER 3×15</span>
+          <span class="pill po">Serratus Wall Slide Plus 3×10</span>
+          <span class="pill pg">Hip Abduction 2×15</span>
+          <span class="pill pb">Joint Position Drill 2 min</span>
+        </td>
+        <td>
+          <span class="pill pg">Sleeper stretch ×3</span>
+          <span class="pill po">Thoracic roller</span>
+          <span class="pill pt">Levator stretch</span>
+          <span class="pill pt">Shrug interrupt when noticed</span>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Tuesday</strong></td>
+        <td>Push Day — Chest / Shoulder</td>
+        <td><span class="pill pt">Foundation warm-up</span><br><span class="pill pp">Full Push Primer (steps 4–12)</span></td>
+        <td>
+          <span class="pill pr">Face Pulls 3×15</span>
+          <span class="pill pp">BFR sets — ER or lateral raise</span>
+          <span class="pill pt">Levator stretch post-session</span>
+        </td>
+        <td>
+          <span class="pill pg">Sleeper stretch ×3</span>
+          <span class="pill po">Pec minor stretch</span>
+          <span class="pill pt">Desk reset every 60–90 min</span>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Wednesday</strong></td>
+        <td>Gym — Legs or General</td>
+        <td><span class="pill pt">Foundation warm-up</span><br><span class="pill pg">Leg Day additions</span></td>
+        <td>
+          <span class="pill pr">Prone Y Raise 3×12</span>
+          <span class="pill pr">Cable IR 3×15</span>
+          <span class="pill pb">Wall Clock with Band 2×8</span>
+          <span class="pill pb">Rhythmic Stabilization 2×30 sec</span>
+          <span class="pill pg">Dead Bug 3×8</span>
+        </td>
+        <td>
+          <span class="pill pg">Sleeper stretch ×3</span>
+          <span class="pill po">Thoracic roller</span>
+          <span class="pill pt">Desk reset every 60–90 min</span>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Thursday</strong></td>
+        <td>Gym or Rest</td>
+        <td><span class="pill pt">Foundation warm-up</span></td>
+        <td>
+          <span class="pill po">Serratus Wall Push-Up Plus 3×10</span>
+          <span class="pill pt">Levator stretch</span>
+          <span class="pill pg">Hip Abduction 2×15</span>
+        </td>
+        <td>
+          <span class="pill pg">Sleeper stretch ×3</span>
+          <span class="pill po">Pec minor stretch</span>
+          <span class="pill pt">Psoas stretch after sitting</span>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Friday</strong></td>
+        <td>Push Day — Chest / Shoulder</td>
+        <td><span class="pill pt">Foundation warm-up</span><br><span class="pill pp">Full Push Primer (steps 4–12)</span></td>
+        <td>
+          <span class="pill pr">Side-lying ER 3×15</span>
+          <span class="pill pb">Landmine Press 3×10</span>
+          <span class="pill pp">BFR sets</span>
+          <span class="pill pg">Dead Bug 3×8</span>
+        </td>
+        <td>
+          <span class="pill pg">Sleeper stretch ×3</span>
+          <span class="pill po">Thoracic roller</span>
+          <span class="pill pt">Desk reset every 60–90 min</span>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Saturday</strong></td>
+        <td>Rest</td>
+        <td>—</td>
+        <td>—</td>
+        <td>
+          <span class="pill pg">Rest Day Maintenance (12 min)</span>
+          <span class="pill pb">Joint Position Drill 2 min</span>
+          <span class="pill pt">Breathing practice 5 min</span>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Sunday</strong></td>
+        <td>Rest</td>
+        <td>—</td>
+        <td>—</td>
+        <td>
+          <span class="pill pg">Rest Day Maintenance (12 min)</span>
+          <span class="pill po">Psoas stretch full cycle</span>
+          <span class="pill pt">Shrug awareness — full day</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:28px;">Desk Habit Triggers — Every Day</h3>
+  <div class="desk-grid">
+    <div class="desk-card">
+      <div class="desk-trigger">Every 60–90 min of sitting</div>
+      <h4>Full Desk Reset (3 min)</h4>
+      <p>Thoracic roller 3 positions → Pec minor stretch 30 sec → Psoas 90/90 stretch 30 sec → Levator stretch 30 sec → 5 diaphragmatic breaths with shoulder drop.</p>
+    </div>
+    <div class="desk-card">
+      <div class="desk-trigger">Every time you catch a shrug</div>
+      <h4>Shrug Interrupt (20 sec)</h4>
+      <p>Exhale fully → shoulders drop completely → one diaphragmatic breath → back to work. Set 90-min phone timer as a forced check during study sessions.</p>
+    </div>
+    <div class="desk-card">
+      <div class="desk-trigger">After closing laptop / ending study</div>
+      <h4>Session Close (2 min)</h4>
+      <p>Sleeper stretch × 2 → Pec minor stretch → Psoas 90/90 → Stand and do 10 wall slide plus. Converts a desk session from a liability into a neutral event for the shoulder chain.</p>
+    </div>
+  </div>
+
+  <h2><span class="snum">—</span> Avoid Until Symptoms Resolve</h2>
+  <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px 20px;">
+    <div class="avoid-item"><span class="xmark">✕</span><div><div>Behind-the-neck press or pulldowns</div><div class="alt-text">→ Neutral-grip lat pulldown or landmine press</div></div></div>
+    <div class="avoid-item"><span class="xmark">✕</span><div><div>Upright rows</div><div class="alt-text">→ Face pulls or band pull-aparts</div></div></div>
+    <div class="avoid-item"><span class="xmark">✕</span><div><div>Wide-grip bench press</div><div class="alt-text">→ Shoulder-width grip, scapulas retracted before unracking</div></div></div>
+    <div class="avoid-item"><span class="xmark">✕</span><div><div>Overhead pressing through pain</div><div class="alt-text">→ Landmine press until overhead is fully confident and pain-free</div></div></div>
+    <div class="avoid-item"><span class="xmark">✕</span><div><div>Sitting more than 60–90 min without the desk reset</div><div class="alt-text">→ The desk reset reverses what sitting does. Skipping it lets the chain re-tighten.</div></div></div>
+    <div class="avoid-item"><span class="xmark">✕</span><div><div>Passive stretching without PAILs/RAILs</div><div class="alt-text">→ Passive stretching alone creates temporary gains. PAILs/RAILs make them permanent.</div></div></div>
+  </div>
+</div>
+
+<!-- ===================== TOOLS & NUTRITION ===================== -->
+<div id="tools" class="page">
+  <div class="page-header">
+    <div class="page-label">Advanced Tools & Nutrition Protocol</div>
+    <h1>Accelerate<br><em>The Recovery.</em></h1>
+  </div>
+
+  <h2><span class="snum">1</span> Motor Imagery Protocol</h2>
+  <div class="imagery-card">
+    <h3>5 Minutes Before Every Push Day Primer</h3>
+    <p>Motor imagery activates the motor cortex above the level of AMI's spinal inhibition. When you vividly visualize movement from the inside, the same cortical areas fire as during actual execution — partially bypassing the inhibitory interneurons that suppress your shoulder muscles. This is a genuine neuromuscular intervention, not motivation.</p>
+    <div class="imagery-steps">
+      <div class="imagery-step">Find a quiet seat. Close your eyes. Take 3 slow diaphragmatic breaths and feel your shoulders drop completely before beginning.</div>
+      <div class="imagery-step">Visualize from the INSIDE — first-person, kinesthetic. Not watching yourself, but feeling it from within your own body. This is critical. Third-person imagery is significantly less effective for motor activation.</div>
+      <div class="imagery-step">Feel the warm-up: scapula setting back and down before the press, the rotator cuff creating a stable center in the socket, the posterior capsule open and loose.</div>
+      <div class="imagery-step">Visualize your first working set. Feel the bar or dumbbell in your hand. Feel the shoulder moving confidently through the full range — no hesitation, no restriction, no guarding. The movement is smooth and the shoulder is trusted.</div>
+      <div class="imagery-step">If any part of the visualization produces anxiety or feels threatening, pause, breathe, and approach it more slowly. The nervous system should feel safe during imagery — not confronted.</div>
+      <div class="imagery-step">End with 3 heavy diaphragmatic breaths and a shoulder drop. Open your eyes. Begin the physical primer.</div>
+    </div>
+    <div style="margin-top:14px; font-size:12px; color:var(--muted); padding: 10px 14px; background: var(--surface2); border-radius:6px;">Consistency matters more than perfection. 4 weeks of daily practice before push sessions will produce noticeable changes in how the shoulder responds in the first working sets.</div>
+  </div>
+
+  <h2><span class="snum">2</span> Blood Flow Restriction (BFR)</h2>
+  <div class="bfr-card">
+    <h3>The Size Gap Solution — 2×/week Affected Side</h3>
+    <p>AMI means heavier loads increase neural inhibition — the nervous system treats them as additional threats. BFR creates a strong hypertrophic stimulus at loads (20–30% of 1RM) too low to trigger AMI's suppression mechanism. The metabolite accumulation from venous restriction is the growth signal, not the load.</p>
+    <div class="bfr-detail">
+      <strong>Setup:</strong> Wrap a BFR cuff or a knee wrap around the upper LEFT arm — proximal as possible (high up near the shoulder). Tightness: 7/10. You should feel pressure but not pain or tingling in the hand. If fingers tingle, loosen immediately.<br><br>
+      <strong>Protocol:</strong> 30, 15, 15, 15 reps with only 30 sec rest between sets. Use 20–30% of your normal working weight. Exercise selection: cable ER, face pulls, or lateral raises. The burn will be intense within the first 15-rep set — that metabolite accumulation is the mechanism.<br><br>
+      <strong>Duration:</strong> Remove the cuff immediately after the final set. Never exceed 20 minutes total with cuff applied.<br><br>
+      <strong>Combine with:</strong> Eccentric cross-exercise on the healthy right side (same exercises, slow 4-sec lowering) 1–2×/week. Bilateral motor pathways partially stimulate the inhibited left side during right-side eccentric work — this accelerates the neural drive restoration that closes the size gap.
+    </div>
+  </div>
+
+  <h2><span class="snum">3</span> AMI Neuromodulatory Tools</h2>
+  <div class="ex-grid">
+    <div class="ex-card c-blue">
+      <div class="ex-head">
+        <div class="ex-name">Focal Cryotherapy (Ice)</div>
+        <span class="etag etag-blue">Pre-Session</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Mechanism</div>
+          <p>Ice temporarily modifies inhibitory nerve signal transmission from damaged joint receptors — giving shoulder muscles a "permission window" to fire more fully during the subsequent session. The effect lasts 30–60 minutes post-application.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Protocol</div>
+          <p>Apply an ice pack around the entire shoulder joint — anterior, lateral, and posterior surfaces if possible. 20–30 minutes before your pre-session primer on push days. Best used on days when the shoulder feels particularly "dead" or inhibited.</p>
+        </div>
+        <div class="ex-sets">20–30 min before push day primer | Evidence: moderate quality</div>
+      </div>
+    </div>
+
+    <div class="ex-card c-blue">
+      <div class="ex-head">
+        <div class="ex-name">TENS Unit</div>
+        <span class="etag etag-blue">Pre-Session Optional</span>
+      </div>
+      <div class="ex-body">
+        <div class="ex-row">
+          <div class="ex-row-label">Mechanism</div>
+          <p>High-frequency TENS (80–150 Hz) reduces AMI by masking the inhibitory signals from damaged joint mechanoreceptors at the spinal cord level — the same gate where AMI operates. Consumer units available for $30–50.</p>
+        </div>
+        <div class="ex-row">
+          <div class="ex-row-label">Protocol</div>
+          <p>Apply pads around the shoulder joint (anterior and posterior). Set to highest comfortable frequency (80–150 Hz). 15–20 minutes before training. Use on sessions when the shoulder feels particularly inhibited. Can be used simultaneously with ice.</p>
+        </div>
+        <div class="ex-sets">15–20 min before session | Evidence: moderate quality</div>
+      </div>
+    </div>
+  </div>
+
+  <h2><span class="snum">4</span> Nutrition — Tendon Healing Protocol</h2>
+  <div class="nutrition-card">
+    <h3>Collagen Pre-Loading for Tendon Remodeling</h3>
+    <p>Your MRI confirmed supraspinatus and subscapularis tendinosis — degenerative tendon tissue. Tendons are primarily collagen, and exercise alone remodels them slowly. The following protocol is based on research by Keith Baar (UC Davis) and has been independently replicated: collagen synthesis peaks in the hour after mechanical loading, but only if the raw materials are already circulating.</p>
+    <div class="timing-strip">
+      <div class="timing-node">
+        <div class="tn-label">What</div>
+        <div class="tn-val">15g hydrolyzed collagen or gelatin powder</div>
+      </div>
+      <div class="timing-node">
+        <div class="tn-label">With</div>
+        <div class="tn-val">50mg Vitamin C (required cofactor for synthesis)</div>
+      </div>
+      <div class="timing-node">
+        <div class="tn-label">When</div>
+        <div class="tn-val">45–60 min BEFORE your rehab exercises</div>
+      </div>
+      <div class="timing-node">
+        <div class="tn-label">Why timing matters</div>
+        <div class="tn-val">Amino acids must be circulating when mechanical load is applied. Taking it after is ineffective.</div>
+      </div>
+      <div class="timing-node">
+        <div class="tn-label">Cost</div>
+        <div class="tn-val">Gelatin powder ~$10. Vitamin C tablets ~$5. Most economical protocol available.</div>
+      </div>
+    </div>
+    <p style="margin-top:14px; font-size:12px;">Additionally: maintain protein intake at 1.6–2g per kg bodyweight daily. Chronic under-eating of protein (common in students) directly impairs tissue repair. The collagen protocol sits on top of adequate general protein — it does not replace it.</p>
+  </div>
+</div>
+
+<!-- ===================== PROGRESSION ===================== -->
+<div id="progression" class="page">
+  <div class="page-header">
+    <div class="page-label">12-Week Progression Timeline</div>
+    <h1>The Path<br><em>Forward.</em></h1>
+  </div>
+
+  <div class="warn-box">Progress through phases based on win markers, not strictly by week count. If win markers aren't met, extend the phase before moving forward.</div>
+
+  <div class="prog-row">
+    <div class="prog-phase">
+      <div class="wk">Weeks 1–4</div>
+      <div class="ph">Foundation</div>
+    </div>
+    <div class="prog-col">
+      <div class="cl">Focus & Load</div>
+      Establish all habits. Very light weights — form and feel over load. Learn the PAILs/RAILs on every stretch. Make the diaphragmatic breath and shrug interrupt automatic. Introduce ice before push sessions. Introduce BFR at lightest settings. Begin collagen protocol. Motor imagery before every push day.
+    </div>
+    <div class="prog-col">
+      <div class="cl">Win Markers to Advance</div>
+      Sleeper stretch becoming clearly deeper over weeks. Pec minor stretch no longer feels severely tight. Catching shrugs more frequently and correcting them instinctively. Pre-push primer feels natural and takes under 15 min. Eyes-closed position matching improving — less error vs right side. Levator no longer consistently tight after every workout.
+    </div>
+  </div>
+
+  <div class="prog-row">
+    <div class="prog-phase">
+      <div class="wk">Weeks 5–8</div>
+      <div class="ph">Load</div>
+    </div>
+    <div class="prog-col">
+      <div class="cl">Focus & Load</div>
+      Add 1–2 lbs to side-lying ER and Y raises every 2 weeks. Increase band resistance on face pulls and wall clock. Progress serratus wall push-up to a lower surface (step or low box). Increase BFR rep density — aim to complete all 30/15/15/15 with less perceived difficulty. Diaphragmatic breathing pattern becoming automatic under light stress.
+    </div>
+    <div class="prog-col">
+      <div class="cl">Win Markers to Advance</div>
+      Overhead ROM clearly improved — reaching behind back noticeably better. Scapular winging visibly reduced when checking in mirror. Less compensation and fatigue after pressing sessions. Shoulder not fully undone by desk sessions anymore. Hip snapping less frequent. Psoas stretch revealing less tightness.
+    </div>
+  </div>
+
+  <div class="prog-row">
+    <div class="prog-phase">
+      <div class="wk">Weeks 9–12</div>
+      <div class="ph">Integration</div>
+    </div>
+    <div class="prog-col">
+      <div class="cl">Focus & Load</div>
+      Return to full pressing load. Progress: Landmine press → Dumbbell overhead press → Barbell if desired. Reduce push primer to 8-min maintenance version. BFR reduces to 1×/week. Stress habits fully automatic. Dead bug progresses to harder variations. Hip abduction progresses to banded.
+    </div>
+    <div class="prog-col">
+      <div class="cl">Win Markers — Full Recovery</div>
+      Affected left side symmetric in size and strength to right. Shoulder trusted under load without conscious management during sets. Resting shoulder position matches right side. Left hip snapping gone or minimal. Overhead press pain-free through full range. Motor imagery no longer necessary before sessions.
+    </div>
+  </div>
+
+  <h2><span class="snum">—</span> Beyond 12 Weeks</h2>
+  <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:20px 24px; font-size:13px; line-height:1.7;">
+    <p style="margin-bottom:10px;">After full recovery, the following become permanent features of your training — not temporary rehabilitation:</p>
+    <p style="margin-bottom:8px;"><strong>Permanent:</strong> Sleeper stretch + pec minor stretch daily. Pre-push primer (shortened to 5–8 min). Desk reset habit. Dead bug and hip abduction as regular training exercises. Collagen pre-loading on training days.</p>
+    <p><strong>Permanent clinical recommendation:</strong> Get a formal left hip assessment from a kinetic-chain-aware physio. The snapping hip and anterior pelvic tilt pattern, combined with the shoulder findings, suggests a long-standing dysfunction. A hands-on assessment will identify what self-testing cannot — and will confirm or expand on the psoas-to-shoulder chain we've mapped here.</p>
+  </div>
+
+  <div class="footnote">
+    Complete Protocol v4 · Five Layers: Structural · Mechanical · Neuromuscular · Compensatory · Autonomic · Full kinetic chain: left hip → lumbar → thoracic → scapula → shoulder.<br>
+    Consistency over intensity. The plan that gets done beats the perfect plan that doesn't.
+  </div>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+
+<div id="ios-nudge" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1c1916; color:#fff; padding:12px 20px; border-radius:12px; font-family:'DM Sans',sans-serif; font-size:12px; text-align:center; z-index:999; box-shadow:0 4px 20px rgba(0,0,0,0.3); max-width:280px; line-height:1.5;">
+  📱 Add to Home Screen for app-like access<br>
+  <span style="opacity:0.6; font-size:11px;">Tap <strong>Share</strong> → <strong>Add to Home Screen</strong></span>
+  <div style="margin-top:8px;"><button onclick="document.getElementById('ios-nudge').style.display='none'; localStorage.setItem('nudge-dismissed','1')" style="background:rgba(255,255,255,0.2); border:none; color:#fff; padding:4px 14px; border-radius:20px; font-size:11px; cursor:pointer;">Dismiss</button></div>
+</div>
+<script>
+// Show nudge on iPhone Safari if not dismissed before
+(function() {
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var isStandalone = window.navigator.standalone;
+  var dismissed = localStorage.getItem('nudge-dismissed');
+  if (isIOS && !isStandalone && !dismissed) {
+    setTimeout(function() {
+      document.getElementById('ios-nudge').style.display = 'block';
+    }, 2000);
+  }
+})();
+</script>
+
+</body>
+</html>
