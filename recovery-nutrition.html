@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Recovery Science">
+<meta name="theme-color" content="#0f1b2d">
+<title>Recovery Science — Personalized</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #0f1b2d;
+  --surface: #162236;
+  --surface2: #1d2e45;
+  --border: #2a3f5a;
+  --ink: #e8eef5;
+  --muted: #7a92aa;
+  --accent: #4db8ff;
+  --accent2: #7ee8a2;
+  --accent3: #ffb347;
+  --accent5: #c4a8ff;
+  --red: #ff6b6b;
+  --teal: #2dd4bf;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 32px;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero::before {
+  content: '';
+  position: fixed;
+  top:0; left:0; right:0; bottom:0;
+  background:
+    radial-gradient(ellipse at 25% 25%, rgba(77,184,255,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 75%, rgba(126,232,162,0.04) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-label { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent2); margin-bottom: 24px; font-weight: 500; }
+
+.hero h1 { font-family: 'Lora', serif; font-size: clamp(34px, 6vw, 58px); font-weight: 400; line-height: 1.1; margin-bottom: 24px; }
+.hero h1 em { font-style: italic; color: var(--accent2); }
+.hero-sub { font-size: 16px; color: var(--muted); max-width: 540px; margin-bottom: 32px; line-height: 1.7; }
+
+.profile-snapshot { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent2); border-radius: 8px; padding: 16px 20px; margin-bottom: 32px; }
+.ps-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent2); font-weight: 700; margin-bottom: 10px; }
+.ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ps-item { font-size: 12px; color: var(--muted); display: flex; align-items: flex-start; gap: 6px; }
+.ps-item::before { content: "·"; color: var(--accent2); flex-shrink: 0; }
+
+.chapter-link { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--ink); transition: color 0.2s; }
+.chapter-link:last-child { border-bottom: none; }
+.chapter-link:hover { color: var(--accent2); }
+.ch-num { font-family: 'Lora', serif; font-size: 13px; color: var(--muted); min-width: 28px; }
+.ch-title { font-size: 15px; font-weight: 500; flex: 1; }
+.ch-arrow { color: var(--muted); font-size: 14px; transition: transform 0.2s; }
+.chapter-link:hover .ch-arrow { transform: translateX(4px); color: var(--accent2); }
+
+/* MAIN */
+.main { max-width: 760px; margin: 0 auto; padding: 0 32px 120px; position: relative; z-index: 1; }
+
+.chapter { padding-top: 80px; margin-bottom: 20px; }
+
+.chapter-header { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+.ch-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent2); margin-bottom: 12px; font-weight: 600; }
+.chapter h2 { font-family: 'Lora', serif; font-size: clamp(26px, 4vw, 38px); font-weight: 400; line-height: 1.15; margin-bottom: 16px; }
+.chapter-intro { font-size: 16px; color: var(--muted); line-height: 1.75; max-width: 620px; }
+
+.concept { margin-bottom: 48px; }
+.concept h3 { font-family: 'Lora', serif; font-size: 20px; font-weight: 400; margin-bottom: 14px; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.concept-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.concept p { font-size: 15px; line-height: 1.8; color: var(--muted); margin-bottom: 12px; }
+.concept p strong { color: var(--ink); font-weight: 600; }
+
+/* CALLOUTS */
+.callout { border-radius: 10px; padding: 18px 22px; margin: 20px 0; font-size: 14px; line-height: 1.7; }
+.callout-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; margin-bottom: 8px; opacity: 0.75; }
+.callout-blue   { background: rgba(77,184,255,0.08);  border-left: 3px solid var(--accent);  color: var(--ink); }
+.callout-green  { background: rgba(126,232,162,0.08); border-left: 3px solid var(--accent2); color: var(--ink); }
+.callout-orange { background: rgba(255,179,71,0.08);  border-left: 3px solid var(--accent3); color: var(--ink); }
+.callout-purple { background: rgba(196,168,255,0.08); border-left: 3px solid var(--accent5); color: var(--ink); }
+.callout-red    { background: rgba(255,107,107,0.08); border-left: 3px solid var(--red);     color: var(--ink); }
+.callout-teal   { background: rgba(45,212,191,0.08);  border-left: 3px solid var(--teal);    color: var(--ink); }
+
+/* PERSONAL BOX */
+.personal {
+  background: rgba(126,232,162,0.06);
+  border: 1px solid rgba(126,232,162,0.25);
+  border-left: 4px solid var(--accent2);
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 20px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.personal-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; color: var(--accent2); margin-bottom: 10px; }
+.personal p { color: var(--ink); margin-bottom: 8px; font-size: 14px; }
+.personal p:last-child { margin-bottom: 0; }
+.personal ul { padding-left: 18px; margin-top: 6px; }
+.personal ul li { color: var(--ink); font-size: 13.5px; margin-bottom: 6px; line-height: 1.6; }
+
+/* FOOD + SUPPLEMENT SPLIT BOX */
+.split-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.food-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent2);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+
+.supp-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+
+.box-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.food-box .box-label { color: var(--accent2); }
+.supp-box .box-label { color: var(--accent); }
+
+.food-item, .supp-item {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.55;
+}
+.food-item:last-child, .supp-item:last-child { border-bottom: none; }
+.food-item strong, .supp-item strong { color: var(--ink); }
+
+.caveat-box {
+  background: rgba(255,179,71,0.06);
+  border: 1px solid rgba(255,179,71,0.2);
+  border-left: 3px solid var(--accent3);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.caveat-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent3); font-weight: 700; margin-bottom: 4px; }
+
+/* BEST OPTION BOX */
+.best-option {
+  background: rgba(126,232,162,0.06);
+  border: 1px solid rgba(126,232,162,0.2);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.best-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent2); font-weight: 700; margin-bottom: 4px; }
+
+/* ACTION BOX */
+.action-box { background: var(--surface2); border: 1px solid var(--border); border-left: 4px solid var(--accent3); border-radius: 10px; padding: 18px 22px; margin: 20px 0; }
+.action-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; color: var(--accent3); margin-bottom: 10px; }
+.action-item { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; color: var(--ink); line-height: 1.6; }
+.action-item:last-child { border-bottom: none; }
+.action-num { font-family: 'Lora', serif; font-size: 16px; color: var(--accent3); min-width: 20px; line-height: 1.3; flex-shrink: 0; }
+
+/* ANALOGY */
+.analogy { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 22px 26px; margin: 20px 0; position: relative; overflow: hidden; }
+.analogy::before { content: '"'; position: absolute; top: -10px; left: 16px; font-family: 'Lora', serif; font-size: 80px; color: var(--border); line-height: 1; }
+.analogy-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent3); font-weight: 700; margin-bottom: 8px; }
+.analogy p { font-size: 15px; line-height: 1.75; color: var(--ink); font-style: italic; }
+
+/* PROCESS */
+.process { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 20px 0; }
+.process-step { display: flex; gap: 16px; align-items: flex-start; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.process-step:last-child { border-bottom: none; }
+.process-step.hl { background: rgba(77,184,255,0.05); }
+.ps-num { font-family: 'Lora', serif; font-size: 20px; color: var(--border); min-width: 24px; line-height: 1.3; }
+.ps-content { flex: 1; }
+.ps-title { font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+.ps-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* KEY INSIGHT */
+.key-insight { background: var(--surface2); border-radius: 12px; padding: 24px 28px; margin: 28px 0; border: 1px solid var(--border); }
+.ki-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent3); font-weight: 700; margin-bottom: 10px; }
+.key-insight p { font-size: 16px; line-height: 1.75; color: var(--ink); }
+
+/* TERM GRID */
+.term-grid { display: grid; gap: 10px; margin: 20px 0; }
+.term-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; display: grid; grid-template-columns: 160px 1fr; gap: 16px; align-items: start; }
+.term-name { font-weight: 600; font-size: 13px; color: var(--accent2); line-height: 1.4; }
+.term-def { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* COMPARE */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+.compare-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; }
+.compare-card h4 { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+.compare-card.bad h4 { color: var(--red); }
+.compare-card.good h4 { color: var(--accent2); }
+.compare-card p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* STACK */
+.stack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+.stack-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; border-top: 3px solid var(--border); }
+.stack-card.tier1 { border-top-color: var(--accent2); }
+.stack-card.tier2 { border-top-color: var(--accent); }
+.stack-card.tier3 { border-top-color: var(--accent3); }
+.stack-tier { font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; margin-bottom: 6px; }
+.tier1 .stack-tier { color: var(--accent2); }
+.tier2 .stack-tier { color: var(--accent); }
+.tier3 .stack-tier { color: var(--accent3); }
+.stack-name { font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+.stack-dose { font-size: 11px; font-weight: 600; color: var(--accent2); background: rgba(126,232,162,0.08); padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 8px; }
+.stack-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* DECISION TABLE */
+.decision-tbl { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: 13px; margin: 20px 0; }
+.decision-tbl th { background: var(--surface2); color: var(--ink); padding: 10px 14px; text-align: left; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; border-bottom: 1px solid var(--border); }
+.decision-tbl td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--muted); }
+.decision-tbl tr:last-child td { border-bottom: none; }
+.decision-tbl td:first-child { font-weight: 600; color: var(--ink); }
+.use-ice { color: var(--accent) !important; font-weight: 600; }
+.use-heat { color: var(--accent3) !important; font-weight: 600; }
+.use-both { color: var(--accent2) !important; font-weight: 600; }
+
+/* TIMELINE */
+.timeline { margin: 20px 0; }
+.tl-item { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.tl-item:last-child { border-bottom: none; }
+.tl-time { font-weight: 600; font-size: 12px; color: var(--accent); min-width: 110px; padding-top: 2px; }
+.tl-content { flex: 1; }
+.tl-title { font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+.tl-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* MAG TABLE */
+.mag-tbl { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: 13px; margin: 14px 0; }
+.mag-tbl th { background: var(--surface2); color: var(--ink); padding: 9px 13px; text-align: left; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; border-bottom: 1px solid var(--border); }
+.mag-tbl td { padding: 9px 13px; border-bottom: 1px solid var(--border); color: var(--muted); }
+.mag-tbl tr:last-child td { border-bottom: none; }
+.mag-tbl td:first-child { color: var(--ink); font-weight: 500; }
+
+.chapter-divider { height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); margin: 60px 0; }
+
+.back-top { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; font-size: 12px; margin-top: 48px; padding: 8px 0; border-top: 1px solid var(--border); width: 100%; transition: color 0.2s; }
+.back-top:hover { color: var(--accent2); }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+@media (max-width: 620px) {
+  .hero, .main { padding-left: 20px; padding-right: 20px; }
+  .compare, .split-box, .stack-grid { grid-template-columns: 1fr; }
+  .term-card { grid-template-columns: 1fr; gap: 6px; }
+  .ps-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Recovery & Nutrition Science — Personalized</div>
+  <h1>Feed the Healing.<br><em>Built For You.</em></h1>
+  <p class="hero-sub">The science is deep and complete. Every practical section reflects your actual habits, your actual body, and your actual shoulder. Food-first wherever possible — supplements where food alone can't reach.</p>
+
+  <div class="profile-snapshot">
+    <div class="ps-label">Your Profile at a Glance</div>
+    <div class="ps-grid">
+      <div class="ps-item">70–80kg → 112–160g protein/day (target 130g)</div>
+      <div class="ps-item">Mostly whole foods — strong base to build on</div>
+      <div class="ps-item">~1–1.5L water/day — significantly under for tendons</div>
+      <div class="ps-item">7 hrs sleep but not restful — quality is the issue</div>
+      <div class="ps-item">Phone + caffeine + variable timing degrading sleep architecture</div>
+      <div class="ps-item">Daytime jaw tension — sympathetic activation during waking hours</div>
+      <div class="ps-item">Afternoon energy crashes — cortisol rhythm disruption</div>
+      <div class="ps-item">Shoulder varies: sometimes warm/swollen, sometimes stiff</div>
+      <div class="ps-item">Currently leaving shoulder untreated — missing both windows</div>
+      <div class="ps-item">No supplements yet · Does not eat fish</div>
+    </div>
+  </div>
+
+  <div>
+    <a href="#ch1" class="chapter-link"><span class="ch-num">01</span><span class="ch-title">Nutrition — Protein, Collagen, Omega-3, Curcumin & Timing</span><span class="ch-arrow">→</span></a>
+    <a href="#ch2" class="chapter-link"><span class="ch-num">02</span><span class="ch-title">Sleep — Why 7 Hours Isn't Enough If the Quality Is Wrong</span><span class="ch-arrow">→</span></a>
+    <a href="#ch3" class="chapter-link"><span class="ch-num">03</span><span class="ch-title">Cortisol — Your Daytime Tension & Afternoon Crashes Explained</span><span class="ch-arrow">→</span></a>
+    <a href="#ch4" class="chapter-link"><span class="ch-num">04</span><span class="ch-title">Hydration — The Easiest Win You're Currently Missing</span><span class="ch-arrow">→</span></a>
+    <a href="#ch5" class="chapter-link"><span class="ch-num">05</span><span class="ch-title">Gut Health — The Silent Inflammatory Driver</span><span class="ch-arrow">→</span></a>
+    <a href="#ch6" class="chapter-link"><span class="ch-num">06</span><span class="ch-title">Heat vs Cold — You're Doing Neither. Here's the Decision.</span><span class="ch-arrow">→</span></a>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ===================== CHAPTER 1 ===================== -->
+<div class="chapter" id="ch1">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 01</div>
+    <h2>Nutrition — Protein, Collagen,<br>Omega-3 & Curcumin</h2>
+    <p class="chapter-intro">You eat mostly whole foods — which means your foundation is already better than most students. The gaps are not about food quality. They're about specific nutrients your injury requires that a generally healthy diet doesn't automatically provide at the right doses and timing.</p>
+  </div>
+
+  <!-- PROTEIN -->
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> Protein — Your Most Important Daily Variable</h3>
+    <p>Protein is the raw material for everything your rehabilitation is trying to build: collagen in your tendons, muscle mass on the atrophied left side, and the connective tissue repair that months of dysfunction has slowed. Without adequate protein, even perfectly executed rehab cannot produce the synthesis response it should.</p>
+
+    <p><strong>Why distribution matters more than total:</strong> Muscle protein synthesis responds to each meal independently and plateaus after roughly 40g per serving. Eating 160g of protein in two large meals is meaningfully less effective than 160g spread across four or five meals. The goal is consistent amino acid availability throughout the day — not a single large protein intake.</p>
+
+    <p><strong>Leucine is the trigger:</strong> The amino acid leucine is the molecular switch that activates mTOR — the sensor that initiates muscle protein synthesis. A meal needs approximately 2.5–3g of leucine to fully activate the response. High-leucine foods include whey protein, eggs, beef, chicken, and dairy. Plant proteins generally require larger servings to reach the leucine threshold.</p>
+
+    <div class="personal">
+      <div class="personal-label">Your Numbers & Practical Plan</div>
+      <p>At 70–80kg, your target is <strong>112–160g per day</strong>. Use <strong>130g as your daily goal</strong> — achievable, measurable, and meaningful. That's roughly <strong>30–35g across 4 meals</strong>. Since you already eat whole foods, the gap is likely volume and meal gaps — long stretches without protein where synthesis opportunity is missed.</p>
+      <ul>
+        <li><strong>Eggs (3 large)</strong> = ~19g · <strong>Greek yogurt (200g)</strong> = ~20g · <strong>Chicken breast (palm-sized)</strong> = ~30g</li>
+        <li><strong>Cottage cheese (150g)</strong> = ~17g · <strong>Lentils (100g cooked)</strong> = ~9g · <strong>Beef (100g)</strong> = ~26g</li>
+        <li><strong>A practical day:</strong> Eggs at breakfast (19g) + Greek yogurt mid-morning (20g) + chicken at lunch (30g) + cottage cheese before bed (17g) = 86g before dinner. Add a normal dinner with protein and you're there.</li>
+        <li><strong>Pre-sleep casein is your highest-leverage addition:</strong> 150–200g of cottage cheese 30 minutes before sleep provides slow-digesting protein throughout the night — when tissue repair is most active. This single habit likely closes the biggest remaining gap.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- COLLAGEN -->
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> Collagen — Directly Targeting Your MRI Findings</h3>
+    <p>Your MRI confirmed supraspinatus and subscapularis tendinosis — degenerative disorganization of collagen fibers. Exercise alone remodels tendons slowly. The collagen pre-loading protocol provides the specific amino acids (glycine, proline, hydroxyproline) that tendon cells use preferentially for remodeling, at the precise timing when synthesis peaks.</p>
+
+    <p><strong>Why the 45–60-minute window is non-negotiable:</strong> Collagen synthesis peaks in the hour after mechanical loading. The precursors must already be circulating when that window opens. Taking collagen after training misses the peak entirely. This timing rule applies whether you use food or supplement.</p>
+
+    <p><strong>Why vitamin C cannot be skipped or destroyed:</strong> Vitamin C is a required cofactor for prolyl hydroxylase — the enzyme that crosslinks collagen fibers. Without it, synthesis doesn't complete. Crucially: vitamin C is destroyed by boiling. Never mix gelatin into hot liquid and assume the vitamin C survived. Use cold liquid, or take a separate vitamin C tablet.</p>
+
+    <div class="split-box">
+      <div class="food-box">
+        <div class="box-label">Food Sources</div>
+        <div class="food-item"><strong>Bone broth</strong> — simmered from bones for 6–12 hrs. Best whole-food source of glycine, proline, and hydroxyproline. Buy pre-made cartons or make in batches.</div>
+        <div class="food-item"><strong>Slow-cooked bone-in cuts</strong> — oxtail, chicken thighs with bone, beef shanks. The long cook time extracts collagen from the connective tissue.</div>
+        <div class="food-item"><strong>Chicken skin</strong> — surprisingly high in collagen precursors. Often discarded needlessly.</div>
+        <div class="food-item"><strong>Egg whites</strong> — good glycine source, though lower proline than gelatin.</div>
+        <div class="caveat-box">
+          <div class="caveat-label">Honest Caveat</div>
+          The 45–60-minute pre-exercise timing protocol is very hard to achieve with food alone. You can't drink bone broth exactly 50 minutes before training the way you can dissolve a powder scoop into OJ. Food sources are excellent for background daily supply. For the timing protocol, supplement form is practically superior.
+        </div>
+      </div>
+      <div class="supp-box">
+        <div class="box-label">Supplement Forms</div>
+        <div class="supp-item"><strong>Hydrolyzed collagen powder</strong> — dissolves fully in cold liquid, neutral taste. Best for the OJ timing protocol. Mix 15g into cold OJ — the OJ provides both liquid and vitamin C in one step.</div>
+        <div class="supp-item"><strong>Gelatin powder</strong> (Knox, Great Lakes) — same amino acid profile, slightly cheaper. Clumps in cold liquid; better stirred into warm water then cooled before drinking, or used in cooking.</div>
+        <div class="supp-item"><strong>Capsules</strong> — available but impractical. You'd need 6–10 capsules to reach 15g.</div>
+        <div class="supp-item"><strong>Gummies</strong> — typically too low a dose and often contain heated vitamin C. Avoid for this specific protocol.</div>
+        <div class="best-option">
+          <div class="best-label">Best Option For You</div>
+          Hydrolyzed collagen powder (15g) in cold orange juice, 45–60 min before training. Add bone broth 3–4x per week as background supply. Cost: ~$15–20/month.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OMEGA-3 — FISH-FREE -->
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> Omega-3 — Fish-Free Solutions That Actually Work</h3>
+    <p>Since you don't eat fish, you need a real solution — not a token mention of walnuts. Here's the full honest picture.</p>
+
+    <p><strong>Why omega-3 matters for your situation (two mechanisms):</strong> First, EPA and DHA reduce pro-inflammatory cytokine production — directly relevant to your bursitis and tendinosis. Second, and less commonly known: EPA and DHA incorporated into muscle cell membranes upregulate mTOR signaling, making the protein you eat more effective for building the muscle mass on your atrophied left side. Both mechanisms directly serve your rehabilitation.</p>
+
+    <p><strong>The plant-based conversion problem:</strong> Plant sources (walnuts, flaxseed, chia) provide ALA — a short-chain omega-3. Your body must convert ALA to EPA and then DHA to use it. The conversion rate is poor: only 5–10% of ALA becomes EPA, and less than 1% becomes DHA. Eating flaxseed daily is helpful but cannot substitute for adequate EPA/DHA intake.</p>
+
+    <p><strong>The real fish-free solution — algae oil:</strong> Fish don't synthesize EPA and DHA themselves. They accumulate it by eating algae. Algae oil goes directly to the source — providing EPA and DHA in the same bioavailable form as fish oil, with zero fish involved. The bioavailability is equivalent. This is not a compromise. It is the same molecule from a different source.</p>
+
+    <div class="split-box">
+      <div class="food-box">
+        <div class="box-label">Food Sources</div>
+        <div class="food-item"><strong>Walnuts (30g handful)</strong> — 2.6g ALA. Also contain polyphenols with independent anti-inflammatory effects. Worth eating daily regardless of supplements.</div>
+        <div class="food-item"><strong>Ground flaxseeds (1 tbsp)</strong> — 2.4g ALA. Must be ground (not whole) for absorption. Easy to add to oats or yogurt.</div>
+        <div class="food-item"><strong>Chia seeds (2 tbsp)</strong> — 5g ALA. Add to yogurt, oats, or water. Most convenient high-ALA option.</div>
+        <div class="food-item"><strong>Hemp seeds (3 tbsp)</strong> — better omega-3:6 ratio than most plant sources. Sprinkle on anything.</div>
+        <div class="food-item"><strong>Edamame (100g)</strong> — modest ALA with additional protein benefit.</div>
+        <div class="caveat-box">
+          <div class="caveat-label">The Honest Limitation</div>
+          Even eating all of the above daily, you're unlikely to accumulate sufficient EPA/DHA through conversion alone to reach the therapeutic 2–3g/day. Food sources reduce the supplement dose needed — they don't replace it for this specific therapeutic target.
+        </div>
+      </div>
+      <div class="supp-box">
+        <div class="box-label">Supplement Forms — Fish-Free</div>
+        <div class="supp-item"><strong>Algae oil capsules</strong> — your primary option. Brands: Ovega-3, Nordic Naturals Algae Omega, Testa Omega-3. Check that combined EPA+DHA per capsule is 500–600mg so you reach 2–3g in 4–6 capsules.</div>
+        <div class="supp-item"><strong>Algae oil liquid</strong> — higher concentration per dose, can be added to smoothies or dressings. Less convenient than capsules but more economical per gram of EPA+DHA.</div>
+        <div class="supp-item"><strong>Fish oil capsules</strong> — skip. You don't eat fish for a reason.</div>
+        <div class="best-option">
+          <div class="best-label">Best Option For You</div>
+          Daily walnuts + chia seeds in oats or yogurt as food foundation. Algae oil capsules (2–3g EPA+DHA total) taken with your largest meal. Take with fat-containing food — absorption is significantly better alongside dietary fat.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CURCUMIN -->
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent5)"></span> Curcumin — The NSAID Alternative You Can Get From Food</h3>
+    <p>Curcumin is the active compound in turmeric. It functions as a natural COX-2 inhibitor — the same mechanism as ibuprofen — but without suppressing the tendon remodeling process. NSAIDs inhibit prostaglandin signaling that coordinates collagen synthesis; curcumin provides anti-inflammatory effect without this specific suppression.</p>
+
+    <p><strong>The bioavailability problem and its fix:</strong> Raw curcumin from grocery store turmeric has very low absorption — estimated at around 1% without help. Two things dramatically improve it: piperine from black pepper (increases bioavailability by up to 2000%) and fat (curcumin is fat-soluble). The traditional golden milk preparation — turmeric + black pepper + fat-containing milk — actually works specifically because it addresses both absorption factors simultaneously.</p>
+
+    <div class="split-box">
+      <div class="food-box">
+        <div class="box-label">Food Sources — This One Works From Food</div>
+        <div class="food-item"><strong>Turmeric + black pepper in cooking</strong> — add ½–1 tsp turmeric and a generous grind of black pepper to eggs, rice, roasted vegetables, soups, or sauces. Always together. Always with fat in the meal. This is the most consistent way to achieve daily curcumin exposure.</div>
+        <div class="food-item"><strong>Golden milk</strong> — ½ tsp turmeric + black pepper + whole milk or coconut milk, warmed. The traditional delivery method. Achieves reasonable bioavailability because it includes fat (milk) and can include black pepper.</div>
+        <div class="food-item"><strong>Turmeric in scrambled eggs</strong> — simplest daily habit. Eggs provide the fat. Add black pepper as you normally would. One pan, no extra step.</div>
+        <div class="caveat-box">
+          <div class="caveat-label">Honest Calibration</div>
+          Daily food-based turmeric with black pepper and fat approximates a low-dose supplement — roughly 20–50mg curcumin per serving vs 500–1000mg from a supplement. Excellent for consistent daily baseline. On days of flares or heavy training, supplement form reaches the therapeutic dose food cannot.
+        </div>
+      </div>
+      <div class="supp-box">
+        <div class="box-label">Supplement Forms</div>
+        <div class="supp-item"><strong>Turmeric with BioPerine</strong> — most common, most affordable. BioPerine is standardized piperine extract. Look for "95% curcuminoids" on the label. Take with a fat-containing meal.</div>
+        <div class="supp-item"><strong>Meriva (phospholipid-complexed)</strong> — significantly better bioavailability than standard curcumin + piperine. More expensive but more effective per milligram. Worth it if budget allows.</div>
+        <div class="supp-item"><strong>Theracurmin</strong> — nano-dispersed form, very high bioavailability. The premium option.</div>
+        <div class="supp-item"><strong>Turmeric extract powder</strong> — higher curcumin concentration than grocery turmeric. Can be added to cooking or drinks at a more meaningful dose than grocery spice.</div>
+        <div class="best-option">
+          <div class="best-label">Best Option For You</div>
+          Turmeric + black pepper in daily cooking as baseline. Add BioPerine capsules (500mg) specifically on training days and flare days when therapeutic dose matters most. When flares occur and ibuprofen would otherwise be tempting, use curcumin instead.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPPLEMENT ROLLOUT -->
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent3)"></span> Supplement Rollout — Starting From Zero</h3>
+
+    <div class="stack-grid">
+      <div class="stack-card tier1">
+        <div class="stack-tier">Week 1 — Start Here</div>
+        <div class="stack-name">Collagen in Cold OJ</div>
+        <div class="stack-dose">15g · 45–60 min pre-training</div>
+        <div class="stack-desc">Most specific to your MRI findings. Cheapest intervention available. Establish this habit before adding anything else. ~$15/month.</div>
+      </div>
+      <div class="stack-card tier1">
+        <div class="stack-tier">Week 1 — Food Habit</div>
+        <div class="stack-name">Turmeric in Daily Cooking</div>
+        <div class="stack-dose">½–1 tsp + black pepper + fat</div>
+        <div class="stack-desc">No purchase needed. Add to eggs every morning. This is your curcumin baseline before you ever buy a capsule.</div>
+      </div>
+      <div class="stack-card tier2">
+        <div class="stack-tier">Week 2–3</div>
+        <div class="stack-name">Algae Oil (EPA+DHA)</div>
+        <div class="stack-dose">2–3g EPA+DHA · With main meal</div>
+        <div class="stack-desc">Fish-free omega-3. Anti-inflammatory + anabolic sensitization. Benefits build over 4–8 weeks. Add once collagen habit is automatic.</div>
+      </div>
+      <div class="stack-card tier2">
+        <div class="stack-tier">Week 2–3 — Food First</div>
+        <div class="stack-name">Daily Walnuts + Chia/Flax</div>
+        <div class="stack-dose">Handful walnuts · 1 tbsp chia/flax in oats</div>
+        <div class="stack-desc">Reduces the algae oil dose needed by providing ALA background. Also delivers polyphenols and fiber (gut chapter benefit).</div>
+      </div>
+      <div class="stack-card tier3">
+        <div class="stack-tier">Week 4+</div>
+        <div class="stack-name">Magnesium Glycinate</div>
+        <div class="stack-dose">300–400mg · Before sleep</div>
+        <div class="stack-desc">Specifically indicated for your daytime tension, sleep quality, and afternoon crash patterns. Explained in Chapter 3.</div>
+      </div>
+      <div class="stack-card tier3">
+        <div class="stack-tier">Week 4+ — Food First</div>
+        <div class="stack-name">Cottage Cheese Before Bed</div>
+        <div class="stack-dose">150–200g · 30 min before sleep</div>
+        <div class="stack-desc">Pre-sleep casein. Not a supplement — just food. Provides sustained amino acids overnight during the primary repair window. Highest-leverage protein habit you're not yet doing.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMING MAP -->
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent3)"></span> Your Complete Daily Timing Map</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">45–60 min pre-rehab</div>
+        <div class="tl-content">
+          <div class="tl-title">15g collagen in cold OJ</div>
+          <div class="tl-desc">The only truly non-negotiable timing window. Cannot be moved. Cannot be replaced by food alone for this specific use. Every other timing recommendation has flexibility — this one does not.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">1–2 hrs pre-training</div>
+        <div class="tl-content">
+          <div class="tl-title">20–30g protein + carbs</div>
+          <div class="tl-desc">Reduces muscle breakdown during training. You already eat whole foods — eggs on toast, Greek yogurt with fruit, or chicken with rice all qualify without changing your eating style.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">With largest meal</div>
+        <div class="tl-content">
+          <div class="tl-title">Algae oil capsules + curcumin capsule</div>
+          <div class="tl-desc">Both are fat-soluble. Taking with your largest fat-containing meal significantly improves absorption for both. Stack them together — one trigger, both habits.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">Within 2 hrs post-training</div>
+        <div class="tl-content">
+          <div class="tl-title">25–35g protein + carbs</div>
+          <div class="tl-desc">The anabolic window is more forgiving than old advice suggested, but within 2 hours is meaningfully better than later. Greek yogurt, eggs, or a whey shake if you need speed and convenience.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">30 min before sleep</div>
+        <div class="tl-content">
+          <div class="tl-title">Cottage cheese (150–200g) + magnesium glycinate</div>
+          <div class="tl-desc">Slow-digesting casein sustains amino acid availability overnight. Magnesium glycinate improves sleep depth and addresses the daytime tension pattern. Both taken at the same time — one pre-sleep habit covers both.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- ===================== CHAPTER 2 — SLEEP ===================== -->
+<div class="chapter" id="ch2">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 02</div>
+    <h2>Sleep — Why 7 Hours Isn't<br>Enough If the Quality Is Wrong</h2>
+    <p class="chapter-intro">You're getting roughly 7 hours — within the recommended range. The problem is that all four of your current sleep habits specifically degrade the two stages that drive tissue repair and motor learning consolidation — the exact stages your recovery depends on most.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> The Two Stages That Matter For Your Recovery</h3>
+    <p>Sleep cycles through four stages throughout the night. For musculoskeletal rehabilitation, two stages are critical — and these are precisely the ones being degraded by your current habits.</p>
+
+    <div class="term-grid">
+      <div class="term-card">
+        <div class="term-name">Slow-Wave Sleep (N3) — The Repair Stage</div>
+        <div class="term-def">The pituitary gland releases roughly 70% of its daily growth hormone output during this stage. GH directly drives collagen synthesis in your tendons, muscle protein synthesis in the atrophied left side, and fibroblast activity throughout injured tissue. Concentrated in the first half of the night. Phone blue light before bed and afternoon caffeine both directly suppress the depth and duration of this stage — meaning your collagen protocol delivers amino acids but the hormonal signal to use them is weaker.</div>
+      </div>
+      <div class="term-card">
+        <div class="term-name">REM Sleep — The Motor Consolidation Stage</div>
+        <div class="term-def">Every proprioceptive drill, PAILs/RAILs sequence, and primer exercise you practice during the day is consolidated into durable motor memory during REM. Concentrated in the second half of the night. Variable sleep/wake times disrupt REM timing. If you cut sleep 30–60 minutes short consistently, you disproportionately lose REM — meaning the neural rehab work you're doing doesn't consolidate as fully between sessions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> What Your Four Habits Are Specifically Doing</h3>
+
+    <div class="personal">
+      <div class="personal-label">Decoded — Your Sleep Habits and Their Effects</div>
+      <p><strong>Phone before bed:</strong> Blue-spectrum light suppresses melatonin — the hormone that signals sleep onset — for 1–3 hours after exposure. You may fall asleep at your normal time, but the body's readiness for deep sleep is delayed, compressing the slow-wave stage and reducing growth hormone output even when hours look adequate.</p>
+      <p><strong>Caffeine in the afternoon/evening:</strong> Caffeine blocks adenosine receptors — adenosine is the molecule that builds sleep pressure throughout the day. With a half-life of 5–7 hours, caffeine at 3pm still has half its concentration at 9pm. It doesn't necessarily prevent sleep but measurably reduces slow-wave sleep depth — reducing the GH pulse and the collagen synthesis it drives.</p>
+      <p><strong>Variable sleep/wake times on weekends:</strong> Your circadian rhythm is entrained by consistent timing. Weekend schedule shifts create weekly social jet lag — resetting the circadian clock and disrupting slow-wave and REM distribution for the following week. This is the most impactful and most overlooked habit in your list.</p>
+      <p><strong>Mind racing at sleep:</strong> The mechanism here is cortisol-driven sympathetic activation — explored in Chapter 3. The diaphragmatic breathing reset from your protocol directly addresses this. Done for 5 minutes before sleep, the extended exhale activates the vagus nerve, reduces cortisol, and shifts the nervous system toward the parasympathetic state needed for quality sleep.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> Your Four Changes — Ranked by Impact</h3>
+
+    <div class="action-box">
+      <div class="action-label">Prioritized Changes for Your Specific Habits</div>
+      <div class="action-item">
+        <div class="action-num">1</div>
+        <div><strong>Fix weekend timing variance.</strong> Keep sleep and wake times within 30 minutes of your weekday schedule. Even shifting from a 2-hour variance to a 30-minute variance produces measurable improvements in slow-wave and REM sleep quality through the following week. This is your single highest-leverage change.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-num">2</div>
+        <div><strong>Cut caffeine after 1–2pm.</strong> Given a 5–7 hour half-life, caffeine consumed by 1pm is largely cleared by 9pm. The sleep quality improvement from this alone is often noticeable within 3–5 days. Try green tea in the early afternoon — lower caffeine with L-theanine, which modulates the stimulant effect without as sharp a half-life issue.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-num">3</div>
+        <div><strong>Phone down 30 minutes before sleep.</strong> Full 90-minute no-screen is ideal. 30 minutes is realistic and meaningful. Replace this window with 5 minutes of diaphragmatic breathing — this simultaneously addresses the mind-racing problem and reduces cortisol before the GH sleep window opens.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-num">4</div>
+        <div><strong>Magnesium glycinate 300mg before bed.</strong> Modulates HPA axis reactivity, improves slow-wave sleep depth, and reduces cortisol. Specifically indicated for your stress and sleep quality profile. Food sources are listed in Chapter 3 — try those first, add the supplement if quality remains poor after 2–3 weeks of the other changes.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> Why REM Matters for Your Rehab Specifically</h3>
+    <p>The proprioceptive and trust-building work in your protocol is essentially motor relearning — rebuilding neural pathways that AMI has degraded. REM sleep is when the brain replays and encodes the day's motor experiences, strengthening the cortical connections that underlie skill retention.</p>
+
+    <div class="key-insight">
+      <div class="ki-label">The Practical Implication</div>
+      <p>When you consistently cut sleep short or have variable timing, you are completing the rehab training but not completing the consolidation. The sessions write new motor patterns — poor sleep partially erases them before the next session. Protecting REM through timing consistency and caffeine management makes every rehab session more durable. The investment in better sleep architecture has a compound return across every training day that follows it.</p>
+    </div>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- ===================== CHAPTER 3 — CORTISOL ===================== -->
+<div class="chapter" id="ch3">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 03</div>
+    <h2>Cortisol — Your Daytime Tension<br>& Afternoon Crashes Explained</h2>
+    <p class="chapter-intro">You notice jaw tension during the day rather than at night — which actually tells a more specific story than nighttime grinding would. Your nervous system is holding a sustained braced state during waking hours, and releasing reasonably once you're asleep. The cortisol problem is a daytime problem. The afternoon crashes give you the second half of the picture.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--red)"></span> Decoding Your Two Symptoms</h3>
+
+    <div class="personal">
+      <div class="personal-label">What Daytime Jaw Tension and Afternoon Crashes Actually Mean</div>
+      <p><strong>Daytime jaw tension:</strong> The masseter (jaw) and temporalis (temple) muscles are under involuntary sustained contraction during stress exposure. This is a direct physical expression of sympathetic nervous system activation — the same mechanism keeping your upper trapezius elevated and your shoulders shrugged. The jaw tension, the shoulder tension, and the upper trap dominance problem we've been treating are all expressions of the same chronic threat response. Your body is treating the sustained demands of school and life as a low-level danger signal throughout the day.</p>
+      <p>The positive interpretation: you appear to be able to downregulate at night, which is better than full nocturnal activation. The work to be done is during the day — interrupting the sustained sympathetic holding pattern before it accumulates into the evening and compromises your sleep quality.</p>
+      <p><strong>Afternoon energy crashes:</strong> Normal cortisol follows a diurnal rhythm — highest in the first hour after waking (the cortisol awakening response) and declining steadily through the day. Two patterns produce afternoon crashes: the morning cortisol was blunted by poor sleep quality so there's insufficient cortisol to sustain energy and alertness through the afternoon, or sustained daytime stress creates cortisol spikes and drops throughout the day rather than a clean decline. Either way, the crash signals HPA axis dysregulation — the same root cause as the jaw tension.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--red)"></span> How Chronic Cortisol Is Damaging Your Tissues</h3>
+    <p>This is biochemically specific — not a general statement about stress being bad.</p>
+
+    <p><strong>Fibroblast suppression:</strong> Cortisol suppresses the activity of fibroblasts and tenocytes — the cells responsible for producing new collagen. Your tendinosis requires these cells to be active and productive. Chronic cortisol directly reduces their output, meaning your collagen pre-loading protocol delivers precursor amino acids to cells that are partially suppressed from using them.</p>
+
+    <p><strong>MMP activation:</strong> Cortisol upregulates matrix metalloproteinases — enzymes whose job is to break down collagen and extracellular matrix. In animal studies, sustained glucocorticoid exposure over 8 weeks reduced tendon tensile strength by 15%, collagen cross-link density by 30–35%, and fiber diameter by 15%. Your chronic academic stress generates a sustained, lower-dose version of this signal every day.</p>
+
+    <p><strong>Muscle catabolism:</strong> Cortisol activates the ubiquitin-proteasome system — the cellular machinery that breaks down muscle protein — while simultaneously suppressing mTOR, the anabolic pathway your training is trying to activate. Chronically elevated cortisol creates a biochemical environment where muscle breakdown competes with muscle building, directly slowing the closure of the size gap on the affected side.</p>
+
+    <div class="callout callout-red">
+      <div class="callout-label">The Compounding Problem</div>
+      You're investing in collagen pre-loading to synthesize new tendon tissue. You're doing BFR to build muscle. But chronic cortisol is simultaneously activating the enzymes that degrade collagen and suppressing the pathways that build muscle. Every day of sustained academic stress partially offsets the rehabilitation investment. This is why managing the stress layer is not a soft add-on to your protocol — it is a direct tissue protection intervention.
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> Breaking the Pattern — Your Specific Interventions</h3>
+
+    <div class="action-box">
+      <div class="action-label">Cortisol Management Specific to Your Profile</div>
+      <div class="action-item">
+        <div class="action-num">1</div>
+        <div><strong>Use the shrug interrupt as a jaw interrupt too.</strong> When you notice jaw tension during the day — which is your most accessible cortisol signal — apply the same reset: exhale fully, consciously release the jaw (let it drop slightly), drop the shoulders, take one diaphragmatic breath. You're conditioning a parasympathetic downshift response that interrupts the sympathetic holding pattern before it accumulates. Set the 90-minute desk timer reminder for this as much as for posture.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-num">2</div>
+        <div><strong>For the afternoon crash — move before reaching for caffeine.</strong> A 10-minute walk or light movement acutely normalizes cortisol and adenosine signaling more effectively than caffeine, and doesn't compound the sleep quality problem. Add a protein-containing snack (the crash is often partly glycemic). This combination — movement + protein — addresses both the cortisol rhythm disruption and any blood sugar component without creating a caffeine debt for the evening.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-num">3</div>
+        <div><strong>Magnesium glycinate before bed — your most specific supplement for this chapter.</strong> Magnesium directly modulates HPA axis reactivity and reduces the cortisol response to stressors. It also improves the transition to slow-wave sleep. Food sources can get you partially there; the supplement closes the gap for therapeutic effect. See food sources below.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-num">4</div>
+        <div><strong>The diaphragmatic breathing protocol works here directly.</strong> The extended exhale (6 counts vs 4 count inhale) activates the vagus nerve — the primary parasympathetic pathway — and measurably reduces cortisol within minutes. Done consistently throughout the day, not just before training, it accumulates into a meaningfully lower daily cortisol load. Every desk reset is a biochemical intervention on the same cortisol pathway damaging your tendons.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> Magnesium — Food First, Supplement Second</h3>
+    <p>Magnesium is one of the most depleted minerals in modern diets and is directly involved in HPA axis regulation. Chronic stress depletes magnesium, and low magnesium increases HPA reactivity — a feedback loop that sustains both the jaw tension and the afternoon crashes.</p>
+
+    <table class="mag-tbl">
+      <thead><tr><th>Food</th><th>Magnesium per serving</th><th>Practical note</th></tr></thead>
+      <tbody>
+        <tr><td>Pumpkin seeds (30g)</td><td>150mg</td><td>Highest density of any common food. Add to yogurt or as a snack.</td></tr>
+        <tr><td>Oats (100g dry)</td><td>177mg</td><td>Already a breakfast staple for many whole-food eaters. Add flaxseed for ALA too.</td></tr>
+        <tr><td>Almonds (30g)</td><td>80mg</td><td>Convenient daily snack. Also provides healthy fats to improve curcumin absorption.</td></tr>
+        <tr><td>Spinach, cooked (100g)</td><td>87mg</td><td>Easy to add to eggs, pasta, or as a side. Raw spinach provides less due to oxalate binding.</td></tr>
+        <tr><td>Black beans (100g cooked)</td><td>70mg</td><td>Also high fiber — gut chapter benefit. Add to meals twice a week.</td></tr>
+        <tr><td>Dark chocolate 70%+ (30g)</td><td>64mg</td><td>A legitimate source and not a guilty pleasure. Also provides flavonoids with anti-inflammatory effects.</td></tr>
+        <tr><td>Banana (1 medium)</td><td>32mg</td><td>Lower density but easy daily addition. Also provides potassium for electrolyte balance.</td></tr>
+        <tr><td>Avocado (1 whole)</td><td>58mg</td><td>Also improves absorption of fat-soluble nutrients like curcumin and omega-3. Multitasking food.</td></tr>
+      </tbody>
+    </table>
+
+    <p>A day with oats at breakfast + a handful of pumpkin seeds + almonds + some spinach can reach 350–400mg from food alone. If you're eating most of these already (whole food eater), you may be close to adequate. The supplement becomes relevant if tension, sleep quality, and afternoon crashes persist after dietary optimization.</p>
+
+    <div class="split-box">
+      <div class="food-box">
+        <div class="box-label">Food-First Approach</div>
+        <div class="food-item"><strong>Daily oats</strong> with pumpkin seeds, flaxseed, and chia = ~250–300mg magnesium before you've eaten anything else</div>
+        <div class="food-item"><strong>Almonds as daily snack</strong> instead of other options = additional 80mg + healthy fat for supplement absorption</div>
+        <div class="food-item"><strong>Spinach in eggs</strong> each morning = easy, negligible effort addition</div>
+        <div class="food-item"><strong>Dark chocolate (70%+) as dessert</strong> = legitimate source, not a cheat</div>
+      </div>
+      <div class="supp-box">
+        <div class="box-label">Supplement Forms — What to Choose</div>
+        <div class="supp-item"><strong>Magnesium glycinate</strong> — best for sleep, HPA regulation, and muscle relaxation. Highly bioavailable, gentle on digestion. Specifically indicated for your stress and tension profile. <em>Start here.</em></div>
+        <div class="supp-item"><strong>Magnesium malate</strong> — good for energy and muscle function. Worth considering alongside glycinate if afternoon crashes persist.</div>
+        <div class="supp-item"><strong>Magnesium citrate</strong> — good absorption, widely available, affordable. Mild laxative effect at higher doses — reduce dose if this occurs.</div>
+        <div class="supp-item"><strong>Magnesium threonate</strong> — crosses the blood-brain barrier most effectively. Best for cognitive symptoms of stress. More expensive.</div>
+        <div class="supp-item" style="color:var(--red)"><strong>Magnesium oxide</strong> — most common cheap form. ~4% bioavailability. Avoid entirely.</div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- ===================== CHAPTER 4 — HYDRATION ===================== -->
+<div class="chapter" id="ch4">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 04</div>
+    <h2>Hydration — The Easiest Win<br>You're Currently Missing</h2>
+    <p class="chapter-intro">At 1–1.5L per day, you are at roughly half of what your tendons need. This is the lowest-effort, most immediate change available to you. It costs nothing, requires no new habit stack, and produces measurable improvement in tendon mechanics within hours of achieving adequate hydration.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--teal)"></span> Why Tendons Specifically Need Water</h3>
+    <p>Tendons are approximately 70% water by wet weight. Their mechanical properties — stiffness, load distribution, resistance to microtrauma — are directly determined by their hydration state. Research confirms that water content is a major driver of the stress-strain and failure properties of tendons and ligaments.</p>
+
+    <p>A dehydrated tendon is stiffer, less able to absorb and distribute load, and more prone to microtrauma under forces that a well-hydrated tendon would handle safely. For a tendon already compromised by tendinosis, dehydration reduces the mechanical margin of safety during every loading session — meaning the same exercises designed to safely stimulate remodeling create more damage than they should.</p>
+
+    <p>Tendons are also more vulnerable to dehydration than other tissues because they have extremely limited vascularity. Nutrient delivery and hydration depend on fluid movement through the tissue matrix, not direct blood supply. Recovery from dehydration is slower for tendons than for well-vascularized tissues like muscle.</p>
+
+    <div class="personal">
+      <div class="personal-label">Your Gap and Your Fix</div>
+      <p>At 70–80kg with 4–5 training sessions per week, your target is <strong>2.5–3L of fluid per day</strong>. You're currently at 1–1.5L — roughly half. This is one of the largest correctable gaps in your entire recovery picture, and it requires no purchase and no new product.</p>
+      <ul>
+        <li><strong>Simple system:</strong> Fill a 1L bottle in the morning, a second one at midday. Both empty by dinner = 2L minimum. One glass at breakfast + one with dinner = 2.5L achieved.</li>
+        <li><strong>Afternoon crash connection:</strong> Mild dehydration (1–2% of bodyweight) produces energy dips, reduced concentration, and cognitive fatigue that overlap exactly with cortisol-driven crashes. Some of what you experience in the afternoon may be partly dehydration. Test it: drink 500ml at the first sign of the afternoon slump before reaching for any other intervention.</li>
+        <li><strong>Training days:</strong> Add an extra 500ml above your daily baseline on days you train — before or during the session.</li>
+        <li><strong>Urine color check:</strong> Pale yellow = adequately hydrated. Dark yellow = under-hydrated. This is the simplest real-time feedback available — use it as a daily check until adequate hydration is habitual.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--teal)"></span> Hydration and Your Collagen Protocol</h3>
+    <p>The collagen pre-loading protocol is most effective when the tissue it's targeting is adequately hydrated. The proteoglycans that maintain tendon hydration — and create the matrix environment in which collagen synthesis occurs — require adequate water to function as designed. A dehydrated tendon provides a compromised environment for the synthesis you're trying to stimulate.</p>
+
+    <p>The amino acids from your collagen supplement reach the tendon through the bloodstream and tissue fluid. Chronic dehydration reduces the efficiency of this delivery to a tissue that already has limited vascularity. Hydration and collagen supplementation are not independent interventions — both need to be in place for either to reach its potential.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--teal)"></span> Electrolytes — Don't Just Drink More Water</h3>
+    <p>Tissue hydration depends on osmotic balance. Drinking large volumes of plain water without adequate sodium and potassium can actually dilute plasma and reduce tissue hydration efficiency — the opposite of the intention.</p>
+
+    <div class="personal">
+      <div class="personal-label">Practical For You</div>
+      <p>You don't need sports drinks or specialized products. A small pinch of table salt added to your water bottle, or simply salting your food normally, is sufficient to maintain osmotic balance during the hydration increase. On heavy training days or warm weather: one electrolyte tablet (LMNT, Liquid IV, or cheap pharmacy equivalent) dissolved in 500ml of your daily water. The avocados, bananas, and spinach already in your diet provide meaningful potassium — whole foods are doing this work if you eat them consistently.</p>
+    </div>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- ===================== CHAPTER 5 — GUT ===================== -->
+<div class="chapter" id="ch5">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 05</div>
+    <h2>Gut Health — The Silent<br>Inflammatory Driver</h2>
+    <p class="chapter-intro">You feel "unsure but not terrible" about your gut — which is actually a very common presentation of low-grade gut dysbiosis. The concern isn't your digestion day-to-day. It's the chronic low-level inflammatory signal that a compromised gut barrier generates systemically — and what that does to tissue that is already inflamed.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent5)"></span> The Mechanism — Leaky Gut to Shoulder Inflammation</h3>
+    <p>The intestinal epithelium is held together by tight junction proteins that form a selective barrier. When this barrier is compromised — through chronic stress, poor fiber intake, NSAIDs, or processed food — bacterial endotoxins (lipopolysaccharide, or LPS) enter the bloodstream. LPS activates immune receptors throughout the body, maintaining a chronic low-grade systemic inflammatory state.</p>
+
+    <p>Research has specifically found that this gut-driven inflammation acts as a continuous pro-inflammatory signal to tendons, independently of mechanical loading factors. Even when mechanics are corrected through rehabilitation, chronic gut-derived inflammation can sustain the inflammatory environment within tendinopathic tissue — partially explaining why some cases plateau despite appropriate exercise therapy.</p>
+
+    <div class="personal">
+      <div class="personal-label">Why Your Profile Makes This Worth Addressing</div>
+      <p>Three factors from your profile specifically increase gut barrier vulnerability:</p>
+      <ul>
+        <li><strong>Chronic stress:</strong> Cortisol directly alters gut motility, mucus production, and tight junction protein expression — physically increasing intestinal permeability. Your Layer 5 shoulder problem is simultaneously a gut barrier problem through the same hormone.</li>
+        <li><strong>"Unsure but not terrible":</strong> This is the classic low-grade dysbiosis presentation. Mild barrier compromise often doesn't feel dramatic — just occasional variability, nothing severe. The absence of acute symptoms doesn't confirm an intact barrier.</li>
+        <li><strong>Potential fiber gap:</strong> Even whole-food eaters often under-consume the specific fiber types that maintain barrier-protective bacteria. The question isn't whether your food is whole — it's whether your fiber is high enough and diverse enough.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> Practical Improvements — Compatible With How You Already Eat</h3>
+    <p>Since you eat mostly whole foods, the interventions are additions and adjustments rather than a dietary overhaul.</p>
+
+    <div class="action-box">
+      <div class="action-label">Your Four Gut Priorities</div>
+      <div class="action-item">
+        <div class="action-num">1</div>
+        <div><strong>Increase fiber — specifically to 25–30g/day.</strong> Gut barrier-maintaining bacteria depend on resistant starch and pectin specifically. Practical additions that likely fit your existing diet: oats daily (~4g fiber), an apple daily (~4g, mostly pectin), beans or lentils 3–4x/week (~7g per serving), and increasing vegetable variety. Adding oats at breakfast and beans to two dinners per week alone likely adds 10–12g from nothing — the most impactful single dietary change for gut health.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-num">2</div>
+        <div><strong>Add a daily fermented food.</strong> Greek yogurt counts — if you're already eating it for protein, you're already partially doing this. Kefir is a higher-potency version of the same thing and tastes similar. Sauerkraut and kimchi are the best non-dairy options. Research from Stanford found fermented food consumption was more effective for microbiome diversity than high-fiber diets alone — the two work synergistically.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-num">3</div>
+        <div><strong>Avoid NSAIDs — this matters here too.</strong> NSAIDs directly damage the intestinal epithelium and increase gut permeability with every dose. Taking ibuprofen for shoulder pain potentially increases the gut-driven systemic inflammation that is slowing that same shoulder's healing. The curcumin habit from Chapter 1 addresses both: NSAID-alternative effect on the shoulder and no gut barrier damage.</div>
+      </div>
+      <div class="action-item">
+        <div class="action-num">4</div>
+        <div><strong>The breathing protocol is also a gut protocol.</strong> Every diaphragmatic breathing reset you do improves tight junction protein expression in the gut epithelium through vagal nerve activation. The same breath that lowers your upper trap and reduces cortisol is also improving your gut barrier. This is not a separate intervention — it's already in your daily schedule.</div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div class="chapter-divider"></div>
+
+<!-- ===================== CHAPTER 6 — HEAT VS COLD ===================== -->
+<div class="chapter" id="ch6">
+  <div class="chapter-header">
+    <div class="ch-label">Chapter 06</div>
+    <h2>Heat vs Cold — You're Doing<br>Neither. Here's the Decision.</h2>
+    <p class="chapter-intro">You currently leave the shoulder alone when it bothers you. This means you're missing therapeutic windows in both directions on a regular basis — heat on chronic stiff days accelerates tendon remodeling, and ice on swollen flare days reduces bursitis burden. Understanding the distinction makes this a 10-second decision, not a guessing game.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> The Core Distinction — Your Two Shoulder States</h3>
+    <p>Your shoulder has two distinct pathological components that require opposite interventions. Because you reported varying between warm/swollen and stiff/achy, you have both components in play at different times. Getting this right matters — applying ice to a chronically stiff tendinotic shoulder actively restricts the limited blood supply to tissue that needs more of it, not less.</p>
+
+    <div class="compare">
+      <div class="compare-card bad">
+        <h4>Active Bursitis — Inflammatory State</h4>
+        <p>Shoulder feels warm to the touch compared to the right side. Possible visible or palpable swelling. Worse than your baseline. Often post-training or after overuse. Active inflammatory cells are present. Ice is appropriate: vasoconstriction reduces edema and modulates the inflammatory cascade.</p>
+      </div>
+      <div class="compare-card good">
+        <h4>Tendinosis — Chronic State</h4>
+        <p>Stiff and achy without warmth or swelling. Morning stiffness. General tightness. This is your default state most days. No active inflammatory infiltrate — the pathology is degenerative. Heat is what this needs: vasodilation delivers nutrients and repair cells to chronically under-perfused tissue.</p>
+      </div>
+    </div>
+
+    <div class="personal">
+      <div class="personal-label">Your 10-Second Decision Rule</div>
+      <p>Before reaching for either, ask one question: <strong>Is the shoulder warm to the touch and/or showing any swelling compared to the right side?</strong></p>
+      <ul>
+        <li><strong>Yes → Ice.</strong> 15–20 minutes. Don't apply directly to skin — wrap in a cloth.</li>
+        <li><strong>No, just stiff/achy → Heat.</strong> 10–15 minutes before stretching or training. A warm shower also works.</li>
+        <li><strong>Unsure → Default to heat.</strong> Tendinosis is your primary underlying condition. When genuinely uncertain, heat is the safer choice and the more consistently therapeutic one for your situation.</li>
+        <li><strong>Either way — don't leave it untreated.</strong> The current approach of doing nothing is the worst option in both scenarios.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent)"></span> Why Ice Works — and Its Specific Uses For You</h3>
+    <p><strong>For bursitis flares:</strong> Vasoconstriction limits edema formation and modulates the delivery of inflammatory mediators. Analgesic effect via nerve conduction slowing. Use 15–20 minutes, cloth between ice and skin, every 2–3 hours during an active flare.</p>
+
+    <p><strong>For AMI modulation before training (already in your protocol):</strong> Focal cooling of the joint temporarily reduces the abnormal mechanoreceptor firing that drives arthrogenic muscle inhibition — giving shoulder muscles a "permission window" to fire more fully. This is a neural target, not a tissue target. It is appropriate even with tendinosis present because the mechanism is different. 20–30 minutes before your primer on push days.</p>
+
+    <p><strong>Important limitation:</strong> Prolonged icing of a chronic tendinosis shoulder restricts the limited blood supply that delivers repair cells and nutrients. The old RICE protocol is now recognized as counterproductive for chronic degenerative conditions. Ice for your shoulder means: bursitis flares, and pre-training AMI modulation. Not as a default for general shoulder discomfort.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent3)"></span> Why Heat Works — and Why It Should Be Your Default</h3>
+    <p><strong>Vasodilation</strong> delivers oxygen, nutrients, and repair cells to tissue that chronically suffers from relative hypoxia. For tendinosis — your primary condition — this is the most important therapeutic mechanism available from a simple at-home intervention.</p>
+
+    <p><strong>Tenocyte activation:</strong> Elevated temperature increases the metabolic rate of tendon cells. In animal models, heated tendon tissue before mechanical loading sustained less damage. Pre-exercise heat primes the tissue for productive loading — apply 10 minutes before your PAILs/RAILs sessions on non-flare days for meaningfully more productive stretching.</p>
+
+    <p><strong>Tissue extensibility:</strong> Heat improves the viscoelastic pliability of connective tissue, making it more responsive to stretching. Your sleeper stretch, pec minor stretch, and psoas stretch will all be more effective when the tissue is warm.</p>
+  </div>
+
+  <div class="concept">
+    <h3><span class="concept-dot" style="background:var(--accent2)"></span> Your Complete Decision Table</h3>
+
+    <table class="decision-tbl">
+      <thead><tr><th>Situation</th><th>Use</th><th>Duration</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Shoulder warm to touch, post-flare swelling</td>
+          <td class="use-ice">Ice</td>
+          <td>15–20 min</td>
+          <td>Bursitis active. Vasoconstriction limits edema and inflammatory cascade.</td>
+        </tr>
+        <tr>
+          <td>Before training — AMI modulation</td>
+          <td class="use-ice">Ice</td>
+          <td>20–30 min</td>
+          <td>Neural target. Reduces mechanoreceptor-driven inhibition. Appropriate even with tendinosis.</td>
+        </tr>
+        <tr>
+          <td>Morning stiffness, no warmth or swelling</td>
+          <td class="use-heat">Heat</td>
+          <td>10–15 min</td>
+          <td>Tendinosis state. Vasodilation delivers nutrients to under-perfused tissue.</td>
+        </tr>
+        <tr>
+          <td>Before PAILs/RAILs or stretching sessions</td>
+          <td class="use-heat">Heat</td>
+          <td>10 min</td>
+          <td>Improves tissue extensibility and tenocyte activity. More productive stretch.</td>
+        </tr>
+        <tr>
+          <td>General shoulder achiness, no clear swelling</td>
+          <td class="use-heat">Heat (default)</td>
+          <td>10–15 min</td>
+          <td>Tendinosis is primary condition. When unsure — heat is safer than ice and better than nothing.</td>
+        </tr>
+        <tr>
+          <td>Transitional — post-flare but not back to baseline</td>
+          <td class="use-both">Contrast therapy</td>
+          <td>3–4 cycles</td>
+          <td>Heat 3–4 min → Cold 1 min, repeat. Vascular pumping effect. End on cold. Not for acute flares.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="key-insight">
+      <div class="ki-label">The Most Important Change From This Chapter</div>
+      <p>The single shift that matters most is simply stopping the habit of leaving it untreated. A 10-minute heat pack on a stiff morning directly accelerates tendon remodeling at no cost. An ice pack after a training flare reduces bursitis burden and AMI simultaneously. You have been missing both of these on a regular basis. The two-second assessment (warm vs stiff) gives you everything you need to make the right call every time.</p>
+    </div>
+  </div>
+
+  <a href="#" class="back-top">↑ Back to top</a>
+</div>
+
+<div style="height: 60px;"></div>
+</div>
+
+</body>
+</html>
